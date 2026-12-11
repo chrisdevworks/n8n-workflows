@@ -1,0 +1,205 @@
+{
+  "active": true,
+  "activeVersion": {
+    "updatedAt": "2026-12-11T12:21:35.000Z",
+    "createdAt": "2026-12-11T12:13:41.643Z",
+    "versionId": "bcfb2315-7828-4e8a-9746-07057175d2f6",
+    "workflowId": "twnAH90lUqOJmm7032X6f",
+    "nodes": [
+      {
+        "parameters": {},
+        "type": "n8n-nodes-base.errorTrigger",
+        "typeVersion": 1,
+        "position": [
+          576,
+          176
+        ],
+        "id": "76d018b3-f16e-4270-9126-c8e35cd00757",
+        "name": "Error Trigger"
+      },
+      {
+        "parameters": {
+          "assignments": {
+            "assignments": [
+              {
+                "id": "0ac2d798-33c9-4931-a467-885fbefb5e9a",
+                "name": "content ",
+                "value": "=[a2b0d20d8a919acd6a21e5991f8e03dc] Workflow Error Alert - Workflow: {{ $json.workflow.name }} | Error: {{ $json.execution.error.message }} | Last node: {{ $json.execution.lastNodeExecuted }} | Execution URL: {{ $json.execution.url }}",
+                "type": "string"
+              }
+            ]
+          },
+          "options": {}
+        },
+        "type": "n8n-nodes-base.set",
+        "typeVersion": 3.4,
+        "position": [
+          784,
+          176
+        ],
+        "id": "c8d6a0de-93d9-4fa9-adbc-b78c1c8ac0c5",
+        "name": "BuildErrorMessage"
+      },
+      {
+        "parameters": {
+          "authentication": "webhook",
+          "content": "={{ $json['content '] }}",
+          "options": {}
+        },
+        "type": "n8n-nodes-base.discord",
+        "typeVersion": 2,
+        "position": [
+          992,
+          176
+        ],
+        "id": "6a3d7574-9814-45dd-b3c9-925b6cdccbc9",
+        "name": "Discord",
+        "webhookId": "03a767da-b207-4284-b742-e0a9dfe05dad",
+        "credentials": {
+          "discordWebhookApi": {
+            "id": "0xIgOqihQRZwy6pt",
+            "name": "n8n Quickstart S2 Discord Webhook account"
+          }
+        }
+      }
+    ],
+    "connections": {
+      "Error Trigger": {
+        "main": [
+          [
+            {
+              "node": "BuildErrorMessage",
+              "type": "main",
+              "index": 0
+            }
+          ]
+        ]
+      },
+      "BuildErrorMessage": {
+        "main": [
+          [
+            {
+              "node": "Discord",
+              "type": "main",
+              "index": 0
+            }
+          ]
+        ]
+      }
+    },
+    "authors": "Christopher Christian Cosingan",
+    "name": "Version bcfb2315",
+    "description": "",
+    "autosaved": true
+  },
+  "activeVersionId": "bcfb2315-7828-4e8a-9746-07057175d2f6",
+  "connections": {
+    "Error Trigger": {
+      "main": [
+        [
+          {
+            "node": "BuildErrorMessage",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "BuildErrorMessage": {
+      "main": [
+        [
+          {
+            "node": "Discord",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "createdAt": "2026-12-11T12:08:23.627Z",
+  "id": "twnAH90lUqOJmm7032X6f",
+  "isArchived": false,
+  "meta": {
+    "templateCredsSetupCompleted": true
+  },
+  "name": "Monitor Report Errors",
+  "nodes": [
+    {
+      "parameters": {},
+      "type": "n8n-nodes-base.errorTrigger",
+      "typeVersion": 1,
+      "position": [
+        576,
+        176
+      ],
+      "id": "76d018b3-f16e-4270-9126-c8e35cd00757",
+      "name": "Error Trigger"
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "0ac2d798-33c9-4931-a467-885fbefb5e9a",
+              "name": "content ",
+              "value": "=[a2b0d20d8a919acd6a21e5991f8e03dc] Workflow Error Alert - Workflow: {{ $json.workflow.name }} | Error: {{ $json.execution.error.message }} | Last node: {{ $json.execution.lastNodeExecuted }} | Execution URL: {{ $json.execution.url }}",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        784,
+        176
+      ],
+      "id": "c8d6a0de-93d9-4fa9-adbc-b78c1c8ac0c5",
+      "name": "BuildErrorMessage"
+    },
+    {
+      "parameters": {
+        "authentication": "webhook",
+        "content": "={{ $json['content '] }}",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.discord",
+      "typeVersion": 2,
+      "position": [
+        992,
+        176
+      ],
+      "id": "6a3d7574-9814-45dd-b3c9-925b6cdccbc9",
+      "name": "Discord",
+      "webhookId": "03a767da-b207-4284-b742-e0a9dfe05dad",
+      "credentials": {
+        "discordWebhookApi": {
+          "id": "0xIgOqihQRZwy6pt",
+          "name": "n8n Quickstart S2 Discord Webhook account"
+        }
+      }
+    }
+  ],
+  "pinData": {},
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate",
+    "availableInMCP": false
+  },
+  "shared": [
+    {
+      "updatedAt": "2026-12-11T12:08:23.631Z",
+      "createdAt": "2026-12-11T12:08:23.631Z",
+      "role": "workflow:owner",
+      "workflowId": "twnAH90lUqOJmm7032X6f",
+      "projectId": "xjoV5aejNHZgjiXo"
+    }
+  ],
+  "staticData": null,
+  "tags": [],
+  "triggerCount": 0,
+  "updatedAt": "2026-12-11T12:13:41.642Z",
+  "versionId": "bcfb2315-7828-4e8a-9746-07057175d2f6"
+}
