@@ -1,0 +1,478 @@
+{
+  "active": false,
+  "activeVersion": null,
+  "activeVersionId": null,
+  "connections": {
+    "Check email": {
+      "main": [
+        [
+          {
+            "node": "Limit",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Limit": {
+      "main": [
+        [
+          {
+            "node": "Loop Over Items",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Loop Over Items": {
+      "main": [
+        [
+          {
+            "node": "If 3 days passed",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "If 3 days passed": {
+      "main": [
+        [
+          {
+            "node": "Send a Follow-Up Email",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Loop Over Items",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Send a Follow-Up Email": {
+      "main": [
+        [
+          {
+            "node": "If",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Wait1": {
+      "main": [
+        [
+          {
+            "node": "Update row in sheet",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Update row in sheet": {
+      "main": [
+        [
+          {
+            "node": "Send Log Report",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Send Log Report": {
+      "main": [
+        [
+          {
+            "node": "Loop Over Items",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Webhook": {
+      "main": [
+        [
+          {
+            "node": "Check email",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Failed Sending Email": {
+      "main": [
+        []
+      ]
+    },
+    "If": {
+      "main": [
+        [
+          {
+            "node": "Wait1",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Failed Sending Email",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "createdAt": "2026-10-17T15:50:38.944Z",
+  "id": "4UKbPuwn9BZwdJ0BqNd5a",
+  "isArchived": false,
+  "meta": null,
+  "name": "Sales Outreach Follow-Up",
+  "nodes": [
+    {
+      "parameters": {
+        "documentId": {
+          "__rl": true,
+          "value": "REPLACE_WITH_GOOGLE_SHEET_ID",
+          "mode": "id"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "Sheet1",
+          "mode": "name"
+        },
+        "filtersUI": {
+          "values": []
+        },
+        "options": {}
+      },
+      "id": "3b45ee2d-60e5-4dd5-8442-e67c8d64db1a",
+      "name": "Check email",
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        256,
+        560
+      ],
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "eoMqcHVYVy8MoSYF",
+          "name": "Google Sheets account"
+        }
+      },
+      "notes": "Configure your Google Sheets credential, spreadsheet ID, and sheet name. Expected columns: Date Submitted, Date Responded, Date Follow-up, Email, Name."
+    },
+    {
+      "parameters": {
+        "maxItems": 50
+      },
+      "id": "a39a5082-bbea-4846-9b4e-f11afaf6c949",
+      "name": "Limit",
+      "type": "n8n-nodes-base.limit",
+      "typeVersion": 1,
+      "position": [
+        480,
+        560
+      ]
+    },
+    {
+      "parameters": {
+        "options": {}
+      },
+      "id": "7cd1d257-9e6d-44f3-8e65-39a75cc9c30e",
+      "name": "Loop Over Items",
+      "type": "n8n-nodes-base.splitInBatches",
+      "typeVersion": 3,
+      "position": [
+        704,
+        560
+      ]
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": false,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "id": "c49cfe5e-e007-4811-bfa4-0aca6cb2dba6",
+              "leftValue": "={{ Date.parse($json['Date Submitted'] || '') }}",
+              "rightValue": "={{ Date.now() - 3 * 24 * 60 * 60 * 1000 }}",
+              "operator": {
+                "type": "number",
+                "operation": "lte"
+              }
+            },
+            {
+              "id": "320e7510-e0f3-47dd-be60-6c713db99883",
+              "leftValue": "={{ $json['Date Responded'] || '' }}",
+              "rightValue": "",
+              "operator": {
+                "type": "string",
+                "operation": "empty",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "id": "9e5a0fc3-353d-4aad-b2d0-b52f80b79dff",
+      "name": "If 3 days passed",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        928,
+        320
+      ]
+    },
+    {
+      "parameters": {
+        "sendTo": "={{ $json.Email }}",
+        "subject": "=Following up",
+        "message": "=Hi {{ $json.Name || 'there' }},\n\nI wanted to follow up on my previous email. I’d appreciate hearing your thoughts when you have a moment.\n\nIf you have any questions or would like to discuss this further, please let me know.\n\nBest regards",
+        "options": {}
+      },
+      "id": "a35cf0cc-84c9-4026-9e81-3d2857876be6",
+      "name": "Send a Follow-Up Email",
+      "type": "n8n-nodes-base.gmail",
+      "typeVersion": 2.1,
+      "position": [
+        1152,
+        320
+      ],
+      "webhookId": "108f1638-f671-462f-96d1-6b2093730f05",
+      "credentials": {
+        "gmailOAuth2": {
+          "id": "UbbRrBrtGzBA5eTY",
+          "name": "Gmail account"
+        }
+      },
+      "notes": "Customize the follow-up copy. Test using your own address before activating."
+    },
+    {
+      "parameters": {
+        "authentication": "oAuth2",
+        "select": "channel",
+        "channelId": {
+          "__rl": true,
+          "value": "REPLACE_WITH_SLACK_CHANNEL_ID",
+          "mode": "id"
+        },
+        "text": "=Follow-up email failed for {{ $json.Email || 'a row with no email' }}. Check the n8n execution details.",
+        "otherOptions": {}
+      },
+      "id": "88f959ac-1777-4b84-b651-d2c7f014dc75",
+      "name": "Failed Sending Email",
+      "type": "n8n-nodes-base.slack",
+      "typeVersion": 2.2,
+      "position": [
+        1600,
+        416
+      ],
+      "webhookId": "0cb1af97-a171-4d78-9916-472b822038be",
+      "credentials": {
+        "slackOAuth2Api": {
+          "id": "2vq44BqFFGu06poF",
+          "name": "Slack account"
+        }
+      },
+      "notes": "Configure Slack credentials and channel. For reliable send-failure routing, set the Gmail node's On Error behavior to continue using the error output, where supported."
+    },
+    {
+      "parameters": {},
+      "id": "2f6cfe98-30f9-4c52-aff6-2fdc4f4e3610",
+      "name": "Wait1",
+      "type": "n8n-nodes-base.wait",
+      "typeVersion": 1.1,
+      "position": [
+        1600,
+        224
+      ],
+      "webhookId": "39de9c83-a14b-4adc-84e2-53080c00f401"
+    },
+    {
+      "parameters": {
+        "operation": "update",
+        "documentId": {
+          "__rl": true,
+          "value": "REPLACE_WITH_GOOGLE_SHEET_ID",
+          "mode": "id"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "Sheet1",
+          "mode": "name"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "Date Follow-up": "={{ $now.toISO() }}",
+            "Email": "={{ $('Loop Over Items').item.json.Email }}"
+          },
+          "matchingColumns": [
+            "Email"
+          ],
+          "schema": [
+            {
+              "id": "Email",
+              "displayName": "Email",
+              "required": true,
+              "defaultMatch": true,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Date Follow-up",
+              "displayName": "Date Follow-up",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": false
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "43451781-c129-4102-a801-ac88adac23a1",
+      "name": "Update row in sheet",
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        1776,
+        224
+      ],
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "eoMqcHVYVy8MoSYF",
+          "name": "Google Sheets account"
+        }
+      },
+      "notes": "This uses Email as the match key. Ensure Email is unique, or use a stable unique row ID/column for matching."
+    },
+    {
+      "parameters": {
+        "select": "channel",
+        "channelId": {
+          "__rl": true,
+          "value": "REPLACE_WITH_SLACK_CHANNEL_ID",
+          "mode": "id"
+        },
+        "text": "=Follow-up email sent to {{ $('Loop Over Items').item.json.Email }} at {{ $now.toISO() }}.",
+        "otherOptions": {}
+      },
+      "id": "ff6940d7-635b-4ffa-bd63-c6d102a0a12c",
+      "name": "Send Log Report",
+      "type": "n8n-nodes-base.slack",
+      "typeVersion": 2.2,
+      "position": [
+        1968,
+        416
+      ],
+      "webhookId": "21ce9304-0a62-4552-b998-ce875b2b5458",
+      "notes": "Configure Slack credentials and channel."
+    },
+    {
+      "parameters": {
+        "content": "# Sales Follow-up Email\n## Checks Google Sheets for contacts submitted at least 3 days ago whose Date Responded is empty, sends a follow-up, updates Date Follow-up, and logs to Slack.\n\n## Required columns: Email, Name, Date Submitted, Date Responded, Date Follow-up.\n\n## Before activation: configure credentials and IDs, verify the date format, make sure Email is unique, and test with your own address. Consider a filter that excludes rows already followed up to prevent repeated emails.",
+        "height": 430,
+        "width": 906
+      },
+      "id": "b9a3a71e-a69f-40ef-9f31-e78b75ffd250",
+      "name": "Workflow Notes",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        -64,
+        32
+      ]
+    },
+    {
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "e9439c3a-5ee5-4c4c-b14c-23677181f30d",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2.1,
+      "position": [
+        32,
+        560
+      ],
+      "id": "e0e0adb2-ae2c-4d02-a511-b5d188b25f56",
+      "name": "Webhook",
+      "webhookId": "e9439c3a-5ee5-4c4c-b14c-23677181f30d"
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 3
+          },
+          "conditions": [
+            {
+              "id": "d98b9a69-7ca9-42aa-866a-63e8327c518b",
+              "leftValue": "",
+              "rightValue": "",
+              "operator": {
+                "type": "string",
+                "operation": "equals",
+                "name": "filter.operator.equals"
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.3,
+      "position": [
+        1376,
+        320
+      ],
+      "id": "7383c60b-f0c9-451b-8724-2c74a86151ad",
+      "name": "If"
+    }
+  ],
+  "pinData": {},
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate",
+    "availableInMCP": false
+  },
+  "shared": [
+    {
+      "updatedAt": "2026-10-17T15:50:38.946Z",
+      "createdAt": "2026-10-17T15:50:38.946Z",
+      "role": "workflow:owner",
+      "workflowId": "4UKbPuwn9BZwdJ0BqNd5a",
+      "projectId": "xjoV5aejNHZgjiXo"
+    }
+  ],
+  "staticData": null,
+  "tags": [],
+  "triggerCount": 0,
+  "updatedAt": "2026-10-17T17:14:09.804Z",
+  "versionId": "ab821391-f1d4-4053-819b-f14711895368"
+}
