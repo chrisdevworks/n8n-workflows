@@ -880,7 +880,7 @@
       "main": [
         [
           {
-            "node": "Starting Message",
+            "node": "Config",
             "type": "main",
             "index": 0
           }
@@ -889,13 +889,7 @@
     },
     "Starting Message": {
       "main": [
-        [
-          {
-            "node": "Config",
-            "type": "main",
-            "index": 0
-          }
-        ]
+        []
       ]
     },
     "Edit existing file": {
@@ -955,8 +949,8 @@
       "name": "Return",
       "type": "n8n-nodes-base.set",
       "position": [
-        1664,
-        464
+        1408,
+        408
       ],
       "typeVersion": 3.3
     },
@@ -966,8 +960,8 @@
       "name": "Merge Items",
       "type": "n8n-nodes-base.merge",
       "position": [
-        752,
-        336
+        512,
+        288
       ],
       "typeVersion": 2
     },
@@ -979,8 +973,8 @@
       "name": "isDiffOrNew",
       "type": "n8n-nodes-base.code",
       "position": [
-        976,
-        336
+        736,
+        288
       ],
       "typeVersion": 1
     },
@@ -1005,8 +999,8 @@
       "name": "Create new file",
       "type": "n8n-nodes-base.github",
       "position": [
-        1408,
-        288
+        1184,
+        240
       ],
       "webhookId": "b440dead-fad0-4546-8ca7-201aa2ea2936",
       "typeVersion": 1,
@@ -1039,8 +1033,8 @@
       "name": "Edit existing file",
       "type": "n8n-nodes-base.github",
       "position": [
-        1408,
-        96
+        1184,
+        48
       ],
       "webhookId": "1dfc4103-7c23-4814-a0b5-dd4f5a96d36b",
       "typeVersion": 1,
@@ -1079,8 +1073,8 @@
       "name": "Filter",
       "type": "n8n-nodes-base.filter",
       "position": [
-        -384,
-        288
+        -608,
+        240
       ],
       "typeVersion": 2.2
     },
@@ -1200,8 +1194,8 @@
       "name": "Switch",
       "type": "n8n-nodes-base.switch",
       "position": [
-        1200,
-        320
+        960,
+        272
       ],
       "typeVersion": 3.2
     },
@@ -1216,8 +1210,8 @@
       "name": "Get Workflows",
       "type": "n8n-nodes-base.n8n",
       "position": [
-        -608,
-        288
+        -832,
+        240
       ],
       "typeVersion": 1,
       "credentials": {
@@ -1264,8 +1258,8 @@
       "name": "Config",
       "type": "n8n-nodes-base.set",
       "position": [
-        -832,
-        288
+        -1056,
+        240
       ],
       "typeVersion": 3.4
     },
@@ -1282,7 +1276,7 @@
       "type": "n8n-nodes-base.scheduleTrigger",
       "position": [
         -1280,
-        288
+        240
       ],
       "typeVersion": 1.2
     },
@@ -1308,8 +1302,8 @@
       "name": "Get a file",
       "type": "n8n-nodes-base.github",
       "position": [
-        96,
-        208
+        -144,
+        192
       ],
       "webhookId": "c12420d3-b858-4ee4-81c4-9adc03e30865",
       "typeVersion": 1.1,
@@ -1361,8 +1355,8 @@
       "name": "Is File too large?",
       "type": "n8n-nodes-base.if",
       "position": [
-        304,
-        208
+        64,
+        192
       ],
       "typeVersion": 2.2
     },
@@ -1375,8 +1369,8 @@
       "name": "Get File",
       "type": "n8n-nodes-base.httpRequest",
       "position": [
-        528,
-        160
+        288,
+        168
       ],
       "typeVersion": 4.2
     },
@@ -1398,8 +1392,8 @@
       "name": "Starting Message",
       "type": "n8n-nodes-base.slack",
       "position": [
-        -1056,
-        288
+        -1280,
+        632
       ],
       "webhookId": "c02eb407-5547-4aa0-9ebf-46dab67b63b6",
       "typeVersion": 2.2,
@@ -1426,7 +1420,7 @@
       "name": "Completed Notification",
       "type": "n8n-nodes-base.slack",
       "position": [
-        80,
+        -128,
         0
       ],
       "webhookId": "a0c6e8c8-5d71-40fa-b02b-63a7ed5726c4",
@@ -1447,8 +1441,8 @@
       "name": "Loop Over Items",
       "type": "n8n-nodes-base.splitInBatches",
       "position": [
-        -160,
-        288
+        -384,
+        240
       ],
       "typeVersion": 3
     }
@@ -1470,6 +1464,6 @@
   "staticData": null,
   "tags": [],
   "triggerCount": 1,
-  "updatedAt": "2026-03-02T11:48:03.833Z",
-  "versionId": "042a99a5-2153-4568-bdf6-6290ebd7e208"
+  "updatedAt": "2026-12-18T10:24:32.162Z",
+  "versionId": "e2230101-58c9-4405-860b-76a657894aec"
 }
