@@ -1,0 +1,328 @@
+{
+  "active": false,
+  "activeVersion": null,
+  "activeVersionId": null,
+  "connections": {
+    "Lead Intake Webhook": {
+      "main": [
+        [
+          {
+            "node": "Validate Lead",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Validate Lead": {
+      "main": [
+        [
+          {
+            "node": "Is Lead Valid?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Is Lead Valid?": {
+      "main": [
+        [
+          {
+            "node": "Claude - Qualify Lead",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Respond - Invalid Lead",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Claude - Qualify Lead": {
+      "main": [
+        [
+          {
+            "node": "Parse and Validate AI Result",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Parse and Validate AI Result": {
+      "main": [
+        [
+          {
+            "node": "AI Result Valid?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "AI Result Valid?": {
+      "main": [
+        [
+          {
+            "node": "Respond - AI Result",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Respond - Invalid AI Output",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "createdAt": "2026-12-03T10:30:11.468Z",
+  "id": "VjK7_KRDuZk391HTur4p7",
+  "isArchived": false,
+  "meta": null,
+  "name": "TOK AI - Lead Intake and Qualification Demo",
+  "nodes": [
+    {
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "tok-ai-lead-intake",
+        "responseMode": "responseNode",
+        "options": {}
+      },
+      "id": "609974fd-77f4-4603-aab9-795dfac6e261",
+      "name": "Lead Intake Webhook",
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2,
+      "position": [
+        0,
+        400
+      ],
+      "webhookId": "43e0d91e-d2da-4d3b-b0c5-37f208652641"
+    },
+    {
+      "parameters": {
+        "jsCode": "const b=$json.body??$json; const lead={name:String(b.name??b.full_name??'').trim(),email:String(b.email??'').trim().toLowerCase(),company:String(b.company??'').trim(),message:String(b.message??b.inquiry??'').trim(),source:String(b.source??'Website')}; const missing=['name','email','message'].filter(k=>!lead[k]); const emailOk=/^[^\\\\s@]+@[^\\\\s@]+\\\\.[^\\\\s@]+$/.test(lead.email); return [{json:{lead,valid:!missing.length&&emailOk,error:missing.length?'Missing: '+missing.join(', '):(!emailOk?'Invalid email':'')}}];"
+      },
+      "id": "4bf5ff05-dc00-48f5-a63c-0f30bad74669",
+      "name": "Validate Lead",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        224,
+        400
+      ]
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "leftValue": "={{ $json.valid }}",
+              "rightValue": true,
+              "operator": {
+                "type": "boolean",
+                "operation": "true",
+                "singleValue": true
+              },
+              "id": "e3de71c7-d4e4-4d5a-9642-ca04a240030a"
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "id": "113a7a1e-80b1-4f29-a5e4-651d99b56aeb",
+      "name": "Is Lead Valid?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        448,
+        400
+      ]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://api.anthropic.com/v1/messages",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "x-api-key",
+              "value": "={{ $env.ANTHROPIC_API_KEY }}"
+            },
+            {
+              "name": "anthropic-version",
+              "value": "2023-06-01"
+            },
+            {
+              "name": "content-type",
+              "value": "application/json"
+            }
+          ]
+        },
+        "sendBody": true,
+        "contentType": "raw",
+        "rawContentType": "application/json",
+        "body": "={{ JSON.stringify({model:'claude-3-5-haiku-latest',max_tokens:500,system:'Qualify inbound leads for an AI consulting business. Return only valid JSON. Do not invent facts. Priority must be High, Medium, or Low.',messages:[{role:'user',content:'Return exactly {\"inquiry_type\":\"...\",\"summary\":\"...\",\"priority\":\"High|Medium|Low\",\"recommended_action\":\"...\"}. Lead: '+JSON.stringify($('Validate Lead').first().json.lead)}]}) }}",
+        "options": {
+          "timeout": 30000
+        }
+      },
+      "id": "f832a352-f6f3-40be-a7c2-d08e83426927",
+      "name": "Claude - Qualify Lead",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        688,
+        304
+      ]
+    },
+    {
+      "parameters": {
+        "jsCode": "const lead=$('Validate Lead').first().json.lead; const raw=$json.content?.[0]?.text??''; let q; try {q=JSON.parse(raw.replace(/^```(?:json)?\\\\s*/i,'').replace(/\\\\s*```$/,'').trim());} catch(e){return [{json:{ok:false,error:'Claude returned invalid JSON',lead,raw}}];} if(!q.inquiry_type||!q.summary||!['High','Medium','Low'].includes(q.priority)||!q.recommended_action) return [{json:{ok:false,error:'Claude output failed schema validation',lead,raw}}]; return [{json:{ok:true,lead,qualification:q}}];"
+      },
+      "id": "fd7e4661-6f39-47ab-90e7-907aa48fcd62",
+      "name": "Parse and Validate AI Result",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        944,
+        304
+      ]
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "typeValidation": "strict",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "leftValue": "={{ $json.ok }}",
+              "rightValue": true,
+              "operator": {
+                "type": "boolean",
+                "operation": "true",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "id": "bbef88a3-dc65-4e98-a861-609a9028bbdd",
+      "name": "AI Result Valid?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        1184,
+        304
+      ]
+    },
+    {
+      "parameters": {
+        "respondWith": "json",
+        "responseBody": "={{ $json }}",
+        "options": {
+          "responseCode": 200
+        }
+      },
+      "id": "efc0e276-54e5-458f-a5ef-510a8333163a",
+      "name": "Respond - AI Result",
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.1,
+      "position": [
+        1440,
+        224
+      ]
+    },
+    {
+      "parameters": {
+        "respondWith": "json",
+        "responseBody": "={{ {success:false,error:$json.error??'AI qualification failed',action:'Review this lead manually'} }}",
+        "options": {
+          "responseCode": 502
+        }
+      },
+      "id": "47a69ceb-87e2-4a35-bed3-485d51d00320",
+      "name": "Respond - Invalid AI Output",
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.1,
+      "position": [
+        1440,
+        432
+      ]
+    },
+    {
+      "parameters": {
+        "respondWith": "json",
+        "responseBody": "={{ {success:false,error:$json.error,action:'Correct required fields and resubmit'} }}",
+        "options": {
+          "responseCode": 400
+        }
+      },
+      "id": "db7d1467-36b4-4732-a034-3974680fa881",
+      "name": "Respond - Invalid Lead",
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.1,
+      "position": [
+        688,
+        560
+      ]
+    },
+    {
+      "parameters": {
+        "content": "TOK AI DEMO - Lead intake and AI qualification\n\nPOST JSON to the webhook with name, email, message. company and source are optional.\n\nSetup: configure ANTHROPIC_API_KEY as an environment variable (or replace with an n8n credential). Confirm the Claude model is available in your Anthropic account.\n\nThis starter blueprint validates input, asks Claude to classify/summarize the inquiry, validates the returned JSON, and responds with the result. It does NOT yet write to HubSpot. Add HubSpot search-by-email, then create/update contact after this works. Test with dummy data first.",
+        "height": 204,
+        "width": 752,
+        "color": 5
+      },
+      "id": "2dc3e365-6636-43e7-b2bb-20c26bb8dd48",
+      "name": "Setup Notes",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        0,
+        0
+      ]
+    }
+  ],
+  "pinData": {},
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate",
+    "availableInMCP": false
+  },
+  "shared": [
+    {
+      "updatedAt": "2026-12-03T10:30:11.483Z",
+      "createdAt": "2026-12-03T10:30:11.483Z",
+      "role": "workflow:owner",
+      "workflowId": "VjK7_KRDuZk391HTur4p7",
+      "projectId": "xjoV5aejNHZgjiXo"
+    }
+  ],
+  "staticData": null,
+  "tags": [],
+  "triggerCount": 0,
+  "updatedAt": "2026-12-03T10:36:13.870Z",
+  "versionId": "41ed894e-f232-4b98-85c9-968e69c388e2"
+}
