@@ -1,0 +1,190 @@
+{
+  "active": false,
+  "activeVersion": null,
+  "activeVersionId": null,
+  "connections": {
+    "Job Form": {
+      "main": [
+        [
+          {
+            "node": "Parse Job",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Parse Job": {
+      "main": [
+        [
+          {
+            "node": "Save to Sheet",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "createdAt": "2026-11-30T07:19:31.469Z",
+  "id": "MHs9bSSdu0c8THrmvnooJ",
+  "isArchived": false,
+  "meta": null,
+  "name": "OnlineJobs paste to Sheet",
+  "nodes": [
+    {
+      "parameters": {
+        "formTitle": "Add OnlineJobs post",
+        "formFields": {
+          "values": [
+            {
+              "fieldLabel": "Job URL",
+              "requiredField": true
+            },
+            {
+              "fieldLabel": "Poster"
+            },
+            {
+              "fieldLabel": "Job Title (optional)"
+            },
+            {
+              "fieldLabel": "Page Text",
+              "fieldType": "textarea",
+              "requiredField": true
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "966633a8-e84f-4881-a139-6965a620ebd3",
+      "name": "Job Form",
+      "type": "n8n-nodes-base.formTrigger",
+      "typeVersion": 2.2,
+      "position": [
+        -80,
+        -144
+      ],
+      "webhookId": "c0f44b24-e95d-43d2-ba6e-1776ed8d1c44"
+    },
+    {
+      "parameters": {
+        "jsCode": "function parse(input) {\n  const text = String(input['Page Text'] || '').replace(/\\r/g, '').replace(/ /g, ' ');\n  const lines = text.split('\\n').map(l => l.trim()).filter(Boolean);\n  const typeAt = lines.findIndex(l => /^type of work$/i.test(l));\n  const before = lines.slice(0, Math.max(typeAt, 0))\n    .filter(l => !/log ?in|register|sign up|apply|back to|search results|bookmark|save job/i.test(l));\n  const date = text.match(/date updated\\s*([A-Za-z]{3,9}\\.? \\d{1,2}, \\d{4})/i);\n  let description = '';\n  if (date) {\n    const rest = text.slice(date.index + date[0].length);\n    const start = rest.match(/job overview/i);\n    if (start) {\n      const after = rest.slice(start.index + start[0].length);\n      const end = after.search(/skill requirement|view other job posts|share this post/i);\n      if (end > -1) description = after.slice(0, end).trim();\n    }\n  }\n  const safe = v => { const s = String(v || '').trim().slice(0, 49000); return /^[=+\\-@]/.test(s) ? \"'\" + s : s; };\n  const title = String(input['Job Title (optional)'] || '').trim() || before.pop() || '';\n  return {\n    'Job URL': safe(input['Job URL']),\n    'Job Title': safe(title),\n    'Description': safe(description),\n    'Date Updated': date ? date[1] : '',\n    'Poster': safe(input['Poster']),\n    'Status': title && description && date ? 'OK' : 'Check manually'\n  };\n}\nreturn $input.all().map(i => ({ json: parse(i.json) }));"
+      },
+      "id": "3d411995-a4c3-43f1-a249-20c4eaeabe35",
+      "name": "Parse Job",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        160,
+        -144
+      ]
+    },
+    {
+      "parameters": {
+        "operation": "appendOrUpdate",
+        "documentId": {
+          "__rl": true,
+          "mode": "url",
+          "value": ""
+        },
+        "sheetName": {
+          "__rl": true,
+          "mode": "name",
+          "value": "Jobs"
+        },
+        "columns": {
+          "mappingMode": "autoMapInputData",
+          "value": {},
+          "matchingColumns": [
+            "Job URL"
+          ],
+          "schema": [
+            {
+              "id": "Job URL",
+              "displayName": "Job URL",
+              "type": "string",
+              "display": true,
+              "canBeUsedToMatch": true,
+              "required": false,
+              "defaultMatch": false
+            },
+            {
+              "id": "Job Title",
+              "displayName": "Job Title",
+              "type": "string",
+              "display": true,
+              "canBeUsedToMatch": true,
+              "required": false,
+              "defaultMatch": false
+            },
+            {
+              "id": "Description",
+              "displayName": "Description",
+              "type": "string",
+              "display": true,
+              "canBeUsedToMatch": true,
+              "required": false,
+              "defaultMatch": false
+            },
+            {
+              "id": "Date Updated",
+              "displayName": "Date Updated",
+              "type": "string",
+              "display": true,
+              "canBeUsedToMatch": true,
+              "required": false,
+              "defaultMatch": false
+            },
+            {
+              "id": "Poster",
+              "displayName": "Poster",
+              "type": "string",
+              "display": true,
+              "canBeUsedToMatch": true,
+              "required": false,
+              "defaultMatch": false
+            },
+            {
+              "id": "Status",
+              "displayName": "Status",
+              "type": "string",
+              "display": true,
+              "canBeUsedToMatch": true,
+              "required": false,
+              "defaultMatch": false
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "c7fc4e81-a6e3-47a0-9204-83d5a26762df",
+      "name": "Save to Sheet",
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.5,
+      "position": [
+        400,
+        -144
+      ]
+    }
+  ],
+  "pinData": {},
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate",
+    "availableInMCP": false
+  },
+  "shared": [
+    {
+      "updatedAt": "2026-11-30T07:19:31.476Z",
+      "createdAt": "2026-11-30T07:19:31.476Z",
+      "role": "workflow:owner",
+      "workflowId": "MHs9bSSdu0c8THrmvnooJ",
+      "projectId": "xjoV5aejNHZgjiXo"
+    }
+  ],
+  "staticData": null,
+  "tags": [],
+  "triggerCount": 0,
+  "updatedAt": "2026-11-30T07:19:46.064Z",
+  "versionId": "b3bed5a0-d102-47f3-9cd0-d92f9b5d0a75"
+}
