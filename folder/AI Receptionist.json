@@ -1,0 +1,65 @@
+{
+  "active": false,
+  "activeVersion": null,
+  "activeVersionId": null,
+  "connections": {},
+  "createdAt": "2026-02-17T08:00:21.225Z",
+  "id": "07B5_Zsioh-7UsUE0lkdm",
+  "isArchived": false,
+  "meta": null,
+  "name": "AI Receptionist",
+  "nodes": [
+    {
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "getslots",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2.1,
+      "position": [
+        0,
+        0
+      ],
+      "id": "363ed919-aa42-43d5-8ee8-2d46b407248d",
+      "name": "GetSlots",
+      "webhookId": "1b9164df-03b2-4e8f-802d-329d37b2a6b7"
+    },
+    {
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "callresults",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2.1,
+      "position": [
+        0,
+        -208
+      ],
+      "id": "8edd6025-4819-4831-8a07-e20a5e69db16",
+      "name": "Call Results",
+      "webhookId": "d9adc5ca-b78a-4e0f-b3e9-15a416957d13"
+    }
+  ],
+  "pinData": {},
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate",
+    "availableInMCP": false
+  },
+  "shared": [
+    {
+      "updatedAt": "2026-02-17T08:00:21.235Z",
+      "createdAt": "2026-02-17T08:00:21.235Z",
+      "role": "workflow:owner",
+      "workflowId": "07B5_Zsioh-7UsUE0lkdm",
+      "projectId": "xjoV5aejNHZgjiXo"
+    }
+  ],
+  "staticData": null,
+  "tags": [],
+  "triggerCount": 0,
+  "updatedAt": "2026-02-25T08:34:50.637Z",
+  "versionId": "e3e26bdc-7ae3-44cf-b26b-1841beebc64b"
+}
