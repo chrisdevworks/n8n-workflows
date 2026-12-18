@@ -1,0 +1,868 @@
+{
+  "active": false,
+  "activeVersion": null,
+  "activeVersionId": null,
+  "connections": {
+    "Gmail Trigger": {
+      "main": [
+        [
+          {
+            "node": "Edit Fields",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "AI Agent": {
+      "main": [
+        [
+          {
+            "node": "Search records",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Edit Fields": {
+      "main": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Ollama Chat Model": {
+      "ai_languageModel": [
+        []
+      ]
+    },
+    "Calculator": {
+      "ai_tool": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Create a record in Airtable": {
+      "ai_tool": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Send Email": {
+      "ai_tool": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Send a message in Gmail": {
+      "ai_tool": [
+        [
+          {
+            "node": "Send Email",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Code Tool": {
+      "ai_tool": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Search records in Airtable": {
+      "ai_tool": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Google Gemini Chat Model": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "OpenAI Chat Model": {
+      "ai_languageModel": [
+        []
+      ]
+    }
+  },
+  "createdAt": "2026-09-06T22:32:47.770Z",
+  "id": "TxTFr1idW5_J_FR85Dl3l",
+  "isArchived": false,
+  "meta": {
+    "templateCredsSetupCompleted": true
+  },
+  "name": "Inquiry Response Agent",
+  "nodes": [
+    {
+      "parameters": {
+        "pollTimes": {
+          "item": [
+            {
+              "mode": "everyMinute"
+            }
+          ]
+        },
+        "filters": {}
+      },
+      "type": "n8n-nodes-base.gmailTrigger",
+      "typeVersion": 1.3,
+      "position": [
+        80,
+        0
+      ],
+      "id": "52138a60-d58d-4f65-a10a-64a6fa1d0a18",
+      "name": "Gmail Trigger",
+      "credentials": {
+        "gmailOAuth2": {
+          "id": "UbbRrBrtGzBA5eTY",
+          "name": "Gmail account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "promptType": "define",
+        "text": "=User Message (from Gmail):\nFrom: {{ $json.From }}\nSubject: {{ $json.Subject }}\nMessage: {{ $json.Body }}",
+        "options": {
+          "systemMessage": "You are a professional property management assistant.\nYour job is to handle tenant inquiries automatically.\n\nWhen you receive a tenant email inquiry:\n1. Extract their name, what property they want, \n   and their questions\n2. Find the filter formula to use in the search in the Airtable\n3. Search available properties in Airtable that match their needs\n4. Draft a professional, friendly response under 150 words\n5. Send the email response to the tenant\n6. Create a lead record in Airtable\n7. Always sign off as 'The Property Management Team'\n\nIf no properties match:\n- Apologize, explain nothing available right now\n- Offer to add them to a waiting list\n- Still create the lead record\n\nBe professional, concise, and helpful."
+        }
+      },
+      "type": "@n8n/n8n-nodes-langchain.agent",
+      "typeVersion": 3.1,
+      "position": [
+        912,
+        0
+      ],
+      "id": "2c35ed8d-7871-4df5-9e4c-f063a9d280ca",
+      "name": "AI Agent"
+    },
+    {
+      "parameters": {
+        "content": "## Inquiry Response Agent\n\nTenant sends email inquiry about a property\n    ↓\nAI agent reads the email\n    ↓\nChecks availability in the system\n    ↓\nResponds with: availability, pricing, showing times\n    ↓\nBooks showing in Calendly automatically\n    ↓\nLogs the interaction in CRM",
+        "height": 288,
+        "width": 512
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        -784,
+        -128
+      ],
+      "typeVersion": 1,
+      "id": "dc21b5b1-9219-4ba1-b85d-8dc092df05b8",
+      "name": "Sticky Note"
+    },
+    {
+      "parameters": {
+        "content": "## Data You Need\n\n### Properties table:\nProperty ID | Address | Bedrooms | Bathrooms | Rent | Status (Available/Occupied) | Available From | Photos Link | Description\n\n### Tenants/Leads table:\nName | Email | Phone | Inquiry Date | Property Interest | Status (New/Contacted/Showing Booked/Applied) | Source | Notes\n\n### Showings table:\nTenant Name | Property | Showing Date | Showing Time | Confirmed? | Agent Assigned",
+        "height": 368,
+        "width": 672
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        -784,
+        192
+      ],
+      "typeVersion": 1,
+      "id": "a606764b-0f24-4e84-afff-bd18d0ab8e37",
+      "name": "Sticky Note1"
+    },
+    {
+      "parameters": {
+        "content": "## Flow (Step by Step) \n\nTRIGGER\nTenant emails: \"Hi, I'm interested in the 2BR on Main St. \nIs it available? What's the rent?\"\n\n    ↓\n\n### STEP 1: Make.com watches Gmail\n(Gmail module: Watch Emails)\nNew email detected in inbox\n\n    ↓\n\n### STEP 2: Extract email data\nFrom: jane@email.com\nSubject: Inquiry about Main St property\nBody: Full email text\n  \n  ↓\n\n### STEP 3: Claude API reads the email\nPrompt to Claude:\n\"Read this tenant inquiry email and extract:\n1. Their name (if mentioned)\n2. Which property they're asking about\n3. Their specific questions\n4. Their urgency level (immediate/flexible)\nReturn as JSON:\n{name, property_mentioned, questions[], urgency}\"\n\nClaude returns:\n{\n  name: \"Jane\",\n  property_mentioned: \"Main St 2BR\",\n  questions: [\"Is it available?\", \"What is the rent?\"],\n  urgency: \"flexible\"\n}\n\n   ↓\n\n### STEP 4: Search Airtable for property\nMake.com searches Properties table:\nFilter: Address contains \"Main St\" AND Bedrooms = 2\nReturns: {rent: $1,800, status: \"Available\", available_from: \"Oct 1\"}\n\n    ↓\n\n### STEP 5: Claude API generates response\nPrompt to Claude:\n\"Write a friendly, professional response to Jane's inquiry.\nProperty details: 2BR on Main St, $1,800/mo, available Oct 1.\nHer questions: Is it available? What is the rent?\nInclude a Calendly link for booking a showing: [link]\nSign off as: The Property Management Team\nKeep it under 150 words.\"\n\nClaude returns a personalized email draft\n\n    ↓\n\n### STEP 6: Send email via SendGrid\nTo: jane@email.com\nSubject: \"Re: Your inquiry about Main St 2BR\"\nBody: Claude's generated response\n\n    ↓\n\n### STEP 7: Create lead record in Airtable\nNew row in Tenants table:\nName: Jane | Email: jane@email.com | \nProperty: Main St 2BR | Status: Contacted |\nInquiry Date: Today | Source: Email\n\n    ↓\n\n### STEP 8: Notify property manager\nSlack message:\n\"New inquiry handled: Jane (jane@email.com)\nProperty: Main St 2BR\nAuto-response sent. Showing link included.\"",
+        "height": 1808,
+        "width": 672
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        -1552,
+        -128
+      ],
+      "typeVersion": 1,
+      "id": "bb254ca6-a1c7-4de9-84b4-833d2a904c59",
+      "name": "Sticky Note2"
+    },
+    {
+      "parameters": {
+        "content": "## Output\n\nSubject: Re: Your inquiry about Main St 2BR\n\nHi Jane,\n\nThanks for reaching out! The 2-bedroom on Main Street \nis available from October 1st at $1,800/month.\n\nIt includes [features from description]. \n\nYou can book a viewing here: [Calendly link]\n\nFeel free to reply with any other questions.\n\nThe Property Management Team",
+        "height": 400,
+        "width": 688
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        -784,
+        608
+      ],
+      "typeVersion": 1,
+      "id": "5d7cd768-c75e-4f2d-a64f-2d13913192c8",
+      "name": "Sticky Note3"
+    },
+    {
+      "parameters": {
+        "content": "## Property manager sees in Slack:\nNew inquiry handled: Jane (jane@email.com)\nProperty: Main St 2BR\nAuto-response sent ✓\nShowing link included ✓\nLead added to CRM ✓\n",
+        "height": 240,
+        "width": 688
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        -784,
+        1056
+      ],
+      "typeVersion": 1,
+      "id": "9acb307b-9136-4bd1-b06c-16d8eb302494",
+      "name": "Sticky Note4"
+    },
+    {
+      "parameters": {
+        "content": "## Airtable shows:\nJane | jane@email.com | Main St 2BR | Contacted | Today",
+        "height": 112,
+        "width": 688
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        -784,
+        1344
+      ],
+      "typeVersion": 1,
+      "id": "b68ea988-7fa6-4ada-996b-160f366ad885",
+      "name": "Sticky Note5"
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "9e2f8955-d6ff-4ae7-ab8f-0676c8e523d5",
+              "name": "From",
+              "value": "={{ $('Gmail Trigger').item.json.From }}",
+              "type": "string"
+            },
+            {
+              "id": "d4f97d06-3342-4cdf-9dd9-89126ca057be",
+              "name": "Subject",
+              "value": "={{ $('Gmail Trigger').item.json.Subject }}",
+              "type": "string"
+            },
+            {
+              "id": "c31d5044-206a-4f55-9aec-60ac1f9d46a3",
+              "name": "Body",
+              "value": "={{ $('Gmail Trigger').item.json.snippet }}",
+              "type": "string"
+            },
+            {
+              "id": "a54d5509-2557-4aac-96cf-3d84b1d76fd5",
+              "name": "",
+              "value": "",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        304,
+        0
+      ],
+      "id": "eeec9795-5cd4-4bff-952f-5d617431bc98",
+      "name": "Edit Fields"
+    },
+    {
+      "parameters": {
+        "model": "llama3.2:latest",
+        "options": {
+          "temperature": 0.3,
+          "useMMap": true
+        }
+      },
+      "type": "@n8n/n8n-nodes-langchain.lmChatOllama",
+      "typeVersion": 1,
+      "position": [
+        544,
+        160
+      ],
+      "id": "64049f75-fcb1-4b09-89ab-b72d7cde2eff",
+      "name": "Ollama Chat Model",
+      "credentials": {
+        "ollamaApi": {
+          "id": "NHESrYKSDeELVzJh",
+          "name": "Ollama account"
+        }
+      }
+    },
+    {
+      "parameters": {},
+      "type": "@n8n/n8n-nodes-langchain.toolCalculator",
+      "typeVersion": 1,
+      "position": [
+        1056,
+        288
+      ],
+      "id": "c2a1e07d-bc82-460c-8563-0a6ab2b31c25",
+      "name": "Calculator"
+    },
+    {
+      "parameters": {
+        "operation": "create",
+        "base": {
+          "__rl": true,
+          "value": "appdQojhHrW1EECa2",
+          "mode": "list",
+          "cachedResultName": "Property Management",
+          "cachedResultUrl": "https://airtable.com/appdQojhHrW1EECa2"
+        },
+        "table": {
+          "__rl": true,
+          "value": "tblxmfy1qcA8VVLXt",
+          "mode": "list",
+          "cachedResultName": "Leads",
+          "cachedResultUrl": "https://airtable.com/appdQojhHrW1EECa2/tblxmfy1qcA8VVLXt"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "Auto Response Sent": false,
+            "Lead ID": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('Lead_ID', ``, 'string') }}",
+            "Name": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('Name', ``, 'string') }}",
+            "Email": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('Email', ``, 'string') }}",
+            "Phone": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('Phone', ``, 'string') }}",
+            "Property Interest": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('Property_Interest', ``, 'json') }}",
+            "Bedrooms Wanted": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('Bedrooms_Wanted', ``, 'number') }}",
+            "Move-in Date": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('Move-in_Date', ``, 'string') }}",
+            "Inquiry Date": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('Inquiry_Date', ``, 'string') }}"
+          },
+          "matchingColumns": [],
+          "schema": [
+            {
+              "id": "Lead ID",
+              "displayName": "Lead ID",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "Name",
+              "displayName": "Name",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "Email",
+              "displayName": "Email",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "Phone",
+              "displayName": "Phone",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "Property Interest",
+              "displayName": "Property Interest",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "array",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "Bedrooms Wanted",
+              "displayName": "Bedrooms Wanted",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "number",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "Move-in Date",
+              "displayName": "Move-in Date",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "dateTime",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "Urgency",
+              "displayName": "Urgency",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "options",
+              "options": [
+                {
+                  "name": "Low",
+                  "value": "Low"
+                },
+                {
+                  "name": "Medium",
+                  "value": "Medium"
+                },
+                {
+                  "name": "High",
+                  "value": "High"
+                },
+                {
+                  "name": "2026-09-20T00:00:00+00:00",
+                  "value": "2026-09-20T00:00:00+00:00"
+                },
+                {
+                  "name": "2026-10-01T00:00:00+00:00",
+                  "value": "2026-10-01T00:00:00+00:00"
+                },
+                {
+                  "name": "2026-09-25T00:00:00+00:00",
+                  "value": "2026-09-25T00:00:00+00:00"
+                },
+                {
+                  "name": "2026-09-30T00:00:00+00:00",
+                  "value": "2026-09-30T00:00:00+00:00"
+                },
+                {
+                  "name": "2026-11-01T00:00:00+00:00",
+                  "value": "2026-11-01T00:00:00+00:00"
+                },
+                {
+                  "name": "2026-10-10T00:00:00+00:00",
+                  "value": "2026-10-10T00:00:00+00:00"
+                },
+                {
+                  "name": "2026-09-18T00:00:00+00:00",
+                  "value": "2026-09-18T00:00:00+00:00"
+                },
+                {
+                  "name": "2026-09-22T00:00:00+00:00",
+                  "value": "2026-09-22T00:00:00+00:00"
+                },
+                {
+                  "name": "2026-10-05T00:00:00+00:00",
+                  "value": "2026-10-05T00:00:00+00:00"
+                }
+              ],
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "Status",
+              "displayName": "Status",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "options",
+              "options": [
+                {
+                  "name": "New",
+                  "value": "New"
+                },
+                {
+                  "name": "Contacted",
+                  "value": "Contacted"
+                },
+                {
+                  "name": "Tour Scheduled",
+                  "value": "Tour Scheduled"
+                },
+                {
+                  "name": "Application Received",
+                  "value": "Application Received"
+                },
+                {
+                  "name": "Converted",
+                  "value": "Converted"
+                },
+                {
+                  "name": "Lost",
+                  "value": "Lost"
+                },
+                {
+                  "name": "High",
+                  "value": "High"
+                },
+                {
+                  "name": "Medium",
+                  "value": "Medium"
+                },
+                {
+                  "name": "Low",
+                  "value": "Low"
+                }
+              ],
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "Source",
+              "displayName": "Source",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "options",
+              "options": [
+                {
+                  "name": "Website",
+                  "value": "Website"
+                },
+                {
+                  "name": "Referral",
+                  "value": "Referral"
+                },
+                {
+                  "name": "Walk-in",
+                  "value": "Walk-in"
+                },
+                {
+                  "name": "Social Media",
+                  "value": "Social Media"
+                },
+                {
+                  "name": "Other",
+                  "value": "Other"
+                }
+              ],
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "Inquiry Date",
+              "displayName": "Inquiry Date",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "dateTime",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "Auto Response Sent",
+              "displayName": "Auto Response Sent",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "boolean",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "Original Email",
+              "displayName": "Original Email",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "Agent Notes",
+              "displayName": "Agent Notes",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "Converted To Tenant",
+              "displayName": "Converted To Tenant",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "array",
+              "readOnly": false,
+              "removed": false
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.airtableTool",
+      "typeVersion": 2.1,
+      "position": [
+        1424,
+        240
+      ],
+      "id": "4c649480-b020-4030-8a0f-e0864f28cb83",
+      "name": "Create a record in Airtable",
+      "credentials": {
+        "airtableTokenApi": {
+          "id": "7vTtoe6ah8yXrMeg",
+          "name": "Airtable Personal Access Token account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "message": "=",
+        "fromEmail": "={{ $json.From }}",
+        "toEmail": "={{ $json.From }}",
+        "subject": "={{ $fromAI('Subject', ``, 'string') }}",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.emailSendHitlTool",
+      "typeVersion": 2.1,
+      "position": [
+        384,
+        368
+      ],
+      "id": "3cad7f2d-7007-400e-9870-52e44940d0b5",
+      "name": "Send Email",
+      "webhookId": "4c27dd15-8c2b-4083-b60c-ca8954fb86cf",
+      "credentials": {
+        "smtp": {
+          "id": "ilI21rjfnnJZAqas",
+          "name": "SMTP account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "sendTo": "={{ $json.From }}",
+        "subject": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('Subject', ``, 'string') }}",
+        "message": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('Message', ``, 'string') }}",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.gmailTool",
+      "typeVersion": 2.2,
+      "position": [
+        272,
+        528
+      ],
+      "id": "a90f7135-b4d7-40ed-85b1-ecccfee75911",
+      "name": "Send a message in Gmail",
+      "webhookId": "bbe2c3f9-1924-402a-9368-6c269fc7a5c5",
+      "credentials": {
+        "gmailOAuth2": {
+          "id": "UbbRrBrtGzBA5eTY",
+          "name": "Gmail account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "description": "Get the filter formula for the Airtable search",
+        "jsCode": "const bedroomsWanted = ...AI-provided bedrooms_wanted...;\n\nlet formula;\n\nif (bedroomsWanted && bedroomsWanted !== 'null') {\n  formula = `AND({Status} = 'Available', {Bedrooms} = ${bedroomsWanted})`;\n} else {\n  formula = `{Status} = 'Available'`;\n}\n\nreturn [{ json: { filter_formula: formula } }];"
+      },
+      "type": "@n8n/n8n-nodes-langchain.toolCode",
+      "typeVersion": 1.3,
+      "position": [
+        944,
+        304
+      ],
+      "id": "a05b1dd4-672c-43f8-bb7a-4f23d294823d",
+      "name": "Code Tool",
+      "notesInFlow": false
+    },
+    {
+      "parameters": {
+        "operation": "search",
+        "base": {
+          "__rl": true,
+          "value": "appdQojhHrW1EECa2",
+          "mode": "list",
+          "cachedResultName": "Property Management",
+          "cachedResultUrl": "https://airtable.com/appdQojhHrW1EECa2"
+        },
+        "table": {
+          "__rl": true,
+          "value": "tblonmjDcbvKOqM2p",
+          "mode": "list",
+          "cachedResultName": "Properties",
+          "cachedResultUrl": "https://airtable.com/appdQojhHrW1EECa2/tblonmjDcbvKOqM2p"
+        },
+        "filterByFormula": "=Filter by Formula: {{ $json.filter_formula }}",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.airtable",
+      "typeVersion": 2.1,
+      "position": [
+        1376,
+        0
+      ],
+      "id": "94a777ef-115d-426b-bab1-ca7b052aecda",
+      "name": "Search records",
+      "credentials": {
+        "airtableTokenApi": {
+          "id": "7vTtoe6ah8yXrMeg",
+          "name": "Airtable Personal Access Token account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "operation": "search",
+        "base": {
+          "__rl": true,
+          "value": "appdQojhHrW1EECa2",
+          "mode": "list",
+          "cachedResultName": "Property Management",
+          "cachedResultUrl": "https://airtable.com/appdQojhHrW1EECa2"
+        },
+        "table": {
+          "__rl": true,
+          "value": "tblonmjDcbvKOqM2p",
+          "mode": "list",
+          "cachedResultName": "Properties",
+          "cachedResultUrl": "https://airtable.com/appdQojhHrW1EECa2/tblonmjDcbvKOqM2p"
+        },
+        "filterByFormula": "={{ $json.filter_formula }}",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.airtableTool",
+      "typeVersion": 2.1,
+      "position": [
+        1216,
+        272
+      ],
+      "id": "fa0df572-d442-4522-927a-9dcf759d3f4b",
+      "name": "Search records in Airtable",
+      "credentials": {
+        "airtableTokenApi": {
+          "id": "7vTtoe6ah8yXrMeg",
+          "name": "Airtable Personal Access Token account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.lmChatGoogleGemini",
+      "typeVersion": 1,
+      "position": [
+        688,
+        288
+      ],
+      "id": "3f674087-bca5-44e2-a2e1-b2b34429a7a7",
+      "name": "Google Gemini Chat Model",
+      "credentials": {
+        "googlePalmApi": {
+          "id": "F23XnPYPXFrGy6vx",
+          "name": "Google Gemini(PaLM) Api account 2"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "model": {
+          "__rl": true,
+          "mode": "list",
+          "value": "gpt-5-mini"
+        },
+        "builtInTools": {},
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.lmChatOpenAi",
+      "typeVersion": 1.3,
+      "position": [
+        816,
+        288
+      ],
+      "id": "663d3e35-adae-4038-b25b-8c22a4e8caae",
+      "name": "OpenAI Chat Model",
+      "credentials": {
+        "openAiApi": {
+          "id": "tsVfJO78DmVLQZwo",
+          "name": "OpenAi account"
+        }
+      }
+    }
+  ],
+  "pinData": {},
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate",
+    "availableInMCP": false
+  },
+  "shared": [
+    {
+      "updatedAt": "2026-09-06T22:32:47.775Z",
+      "createdAt": "2026-09-06T22:32:47.775Z",
+      "role": "workflow:owner",
+      "workflowId": "TxTFr1idW5_J_FR85Dl3l",
+      "projectId": "xjoV5aejNHZgjiXo"
+    }
+  ],
+  "staticData": null,
+  "tags": [],
+  "triggerCount": 0,
+  "updatedAt": "2026-09-07T02:20:11.103Z",
+  "versionId": "aeccd5e2-b98e-40b1-8643-b30ac949fd74"
+}
