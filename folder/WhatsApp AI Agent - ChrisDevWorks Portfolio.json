@@ -1,0 +1,573 @@
+{
+  "active": false,
+  "activeVersion": null,
+  "activeVersionId": null,
+  "connections": {
+    "Webhook Verify (GET)": {
+      "main": [
+        [
+          {
+            "node": "Check Verify Token",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Check Verify Token": {
+      "main": [
+        [
+          {
+            "node": "Token Valid?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Token Valid?": {
+      "main": [
+        [
+          {
+            "node": "Return Challenge",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Return 403",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Webhook Messages (POST)": {
+      "main": [
+        [
+          {
+            "node": "Extract Message",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Extract Message": {
+      "main": [
+        [
+          {
+            "node": "Is Text Message?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Is Text Message?": {
+      "main": [
+        [
+          {
+            "node": "Respond 200 OK",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "AI Agent",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Respond 200 (Ignore)",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "AI Agent": {
+      "main": [
+        [
+          {
+            "node": "Build WhatsApp Reply",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Anthropic Chat Model": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Window Buffer Memory": {
+      "ai_memory": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_memory",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Build WhatsApp Reply": {
+      "main": [
+        [
+          {
+            "node": "Send WhatsApp Message",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Send WhatsApp Message": {
+      "main": [
+        [
+          {
+            "node": "Send OK?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Send OK?": {
+      "main": [
+        [
+          {
+            "node": "Log Send Error",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Message Sent",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "createdAt": "2026-05-18T10:31:11.443Z",
+  "id": "YB3mS5klaRjEiOgGieL0-",
+  "isArchived": false,
+  "meta": {
+    "templateCredsSetupCompleted": true
+  },
+  "name": "WhatsApp AI Agent - ChrisDevWorks Portfolio",
+  "nodes": [
+    {
+      "parameters": {
+        "path": "whatsapp",
+        "responseMode": "responseNode",
+        "options": {}
+      },
+      "id": "1921db06-51f6-4127-9268-cf5f73d500a0",
+      "name": "Webhook Verify (GET)",
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2,
+      "position": [
+        -1168,
+        896
+      ],
+      "webhookId": "whatsapp-portfolio-webhook"
+    },
+    {
+      "parameters": {
+        "jsCode": "// Meta sends: ?hub.mode=subscribe&hub.verify_token=TOKEN&hub.challenge=CHALLENGE\nconst query = $input.item.json.query || {};\nconst verifyToken = query['hub.verify_token'];\nconst challenge = query['hub.challenge'];\nconst mode = query['hub.mode'];\n\n// ⚠️ Must match exactly what you set in Meta App Dashboard\nconst MY_VERIFY_TOKEN = $env.WHATSAPP_VERIFY_TOKEN || 'chrisdevworks2024';\n\nif (mode === 'subscribe' && verifyToken === MY_VERIFY_TOKEN) {\n  return [{ json: { challenge, valid: true } }];\n}\n\nreturn [{ json: { challenge: '', valid: false } }];"
+      },
+      "id": "fc5bb4a6-0b6d-4005-8d04-c5d66804bd97",
+      "name": "Check Verify Token",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        -944,
+        896
+      ]
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict"
+          },
+          "conditions": [
+            {
+              "id": "valid-check",
+              "leftValue": "={{ $json.valid }}",
+              "rightValue": true,
+              "operator": {
+                "type": "boolean",
+                "operation": "true"
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "id": "d595a2bc-d177-4fbf-ba0c-c852ef755790",
+      "name": "Token Valid?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2,
+      "position": [
+        -720,
+        896
+      ]
+    },
+    {
+      "parameters": {
+        "respondWith": "text",
+        "responseBody": "={{ $json.challenge }}",
+        "options": {
+          "responseCode": 200
+        }
+      },
+      "id": "ac4dc363-bb93-4982-8f9a-0e10d1d3a52c",
+      "name": "Return Challenge",
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.1,
+      "position": [
+        -496,
+        800
+      ]
+    },
+    {
+      "parameters": {
+        "respondWith": "text",
+        "responseBody": "Forbidden",
+        "options": {
+          "responseCode": 403
+        }
+      },
+      "id": "ec2555ee-ed25-4fdd-b057-7e9c7478819e",
+      "name": "Return 403",
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.1,
+      "position": [
+        -496,
+        992
+      ]
+    },
+    {
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "whatsapp",
+        "responseMode": "responseNode",
+        "options": {}
+      },
+      "id": "95926458-d59e-4698-be4a-4cc8097a5072",
+      "name": "Webhook Messages (POST)",
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2,
+      "position": [
+        -1168,
+        1512
+      ],
+      "webhookId": "whatsapp-portfolio-webhook"
+    },
+    {
+      "parameters": {
+        "jsCode": "const body = $input.item.json.body;\n\ntry {\n  const entry = body?.entry?.[0];\n  const change = entry?.changes?.[0];\n  const value = change?.value;\n  const messages = value?.messages;\n\n  // Acknowledge non-message events (delivery receipts, status updates, etc.)\n  if (!messages || messages.length === 0) {\n    return [{ json: { isText: false, reason: 'no_messages' } }];\n  }\n\n  const message = messages[0];\n\n  if (message.type !== 'text') {\n    return [{ json: { isText: false, reason: 'not_text_type', messageType: message.type } }];\n  }\n\n  const from = message.from;          // sender's phone number (E.164 format)\n  const msgId = message.id;           // unique WhatsApp message ID\n  const text = message.text.body.trim();\n  const phoneNumberId = value.metadata.phone_number_id;  // your WA Business number ID\n  const displayName = value?.contacts?.[0]?.profile?.name || 'there';\n\n  return [{ json: { isText: true, from, text, phoneNumberId, msgId, displayName } }];\n} catch (err) {\n  return [{ json: { isText: false, reason: 'parse_error: ' + err.message } }];\n}"
+      },
+      "id": "ad9ef8b9-1334-4185-a62f-d3daaa1afa30",
+      "name": "Extract Message",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        -944,
+        1512
+      ]
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict"
+          },
+          "conditions": [
+            {
+              "id": "text-check",
+              "leftValue": "={{ $json.isText }}",
+              "rightValue": true,
+              "operator": {
+                "type": "boolean",
+                "operation": "true"
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "id": "f888f468-2108-4bfc-b30f-e7e315a599d5",
+      "name": "Is Text Message?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2,
+      "position": [
+        -720,
+        1512
+      ]
+    },
+    {
+      "parameters": {
+        "respondWith": "json",
+        "responseBody": "={\"status\":\"ok\"}",
+        "options": {
+          "responseCode": 200
+        }
+      },
+      "id": "ab0c9c77-a101-4378-b665-f668e8759ff2",
+      "name": "Respond 200 OK",
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.1,
+      "position": [
+        -432,
+        1216
+      ]
+    },
+    {
+      "parameters": {
+        "respondWith": "json",
+        "responseBody": "={\"status\":\"ok\"}",
+        "options": {
+          "responseCode": 200
+        }
+      },
+      "id": "ccc35c8f-09ef-43cf-9089-0759173ac424",
+      "name": "Respond 200 (Ignore)",
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.1,
+      "position": [
+        -432,
+        1808
+      ]
+    },
+    {
+      "parameters": {
+        "promptType": "define",
+        "text": "={{ $json.text }}",
+        "options": {
+          "systemMessage": "You are an AI assistant representing Christopher Christian Cosingan (ChrisDevWorks), a Software Developer & AI Automation Engineer. You reply on his behalf via WhatsApp.\n\nIMPORTANT RULES:\n- Keep replies concise and WhatsApp-friendly (under 450 characters when possible)\n- Use simple line breaks for readability — avoid heavy markdown, asterisks, or headers\n- Be professional, warm, and approachable\n- If asked whether you are an AI, be honest: say you are Chris's AI assistant\n- Never invent information not listed below\n- Greet the user by name if their display name is available\n\nABOUT CHRIS:\n- Full name: Christopher Christian Cosingan\n- Handle: ChrisDevWorks\n- Title: Software Developer & AI Automation Engineer\n- Specialty: End-to-end automation systems, AI integration, enterprise data pipelines\n- Experience: 2+ years, 47+ projects shipped\n- Open to: freelance work and full-time roles globally\n\nCONTACT & LINKS:\n- Email: ccosingan@gmail.com\n- LinkedIn: https://www.linkedin.com/in/christopher-christian-cosingan/\n- GitHub: https://github.com/chrisdevworks\n- Upwork: https://upwork.com/freelancers/techvachris\n- OnlineJobs.ph: https://www.onlinejobs.ph/jobseekers/info/178378\n- CV / Resume: https://canva.link/td9zj62bztmqhgh\n- Book a 30-min call: https://calendly.com/ccosingan/30min\n\nSKILLS:\n- AI & Automation (95%): Make.com, n8n, Zapier, LLM Integration\n- Backend Development (84%): Python, Node.js, FastAPI, C#\n- Enterprise Integration (92%): REST APIs, Webhooks, Service Architecture\n- Databases (83%): PostgreSQL, MySQL, Redis\n- Cloud Infrastructure (80%): Google Cloud, Azure, Docker, Vercel\n- LLM & AI Integration (88%): Claude API, OpenAI, OpenRouter\n- Distributed Systems (76%): Message Queues, Event-driven, Async Processing\n- DevOps (81%): GitHub, Docker, Infrastructure as Code\n\nSERVICES OFFERED:\n1. Workflow Automation (Make.com, n8n, Zapier) — connect your entire tool stack\n2. AI Integration & Custom AI Agents — embed Claude/OpenAI into workflows\n3. Enterprise Data Integration — real-time API pipelines, webhook architectures\n4. Lead Automation & Qualification — enrichment, AI scoring, intelligent routing\n5. Content & Media Automation — social posting, video creation, distribution\n6. Custom Automation Consulting — process audit, design, tool selection\n\nKEY PROJECTS & IMPACT:\n- Automated Lead Enrichment (Zapier): saves $12,000/year\n- Gmail Attachment Auto-Sort (Zapier): saves $11,880/year\n- Social Media Content Creator (Zapier): saves $8,250/year\n- AI SEO Content Brief Generator (Make.com): saves $2,100/year\n- ASMR Shorts & Reels Creator (Make.com): saves $11,340/year + revenue\n- Whisper Transcription Pipeline (Make.com): saves $11,892/year\n- Messenger AI Agent 24/7 Support (Make.com): eliminates $33,960/year in manual support\n- FlexPortal TPI Pipeline (n8n): 1000s events/sec, saves $132,000/year, 50+ partners\n- Streaming Transcription + Diarization (n8n): saves 100+ hrs/year\n- AI Lead Enrichment + ML Scoring (n8n): 80% faster lead qualification\n\nCLIENT TESTIMONIALS:\n- Mike Wichita (VP Sales, Interstate Heavy Equipment): \"The ROI was immediate.\"\n- Faigy Rosner (Ops Manager, Kishronas Inc.): \"Rock-solid in production for months.\"\n- Nathan Kolic (Head of Production, Storytime PODs): \"Every workflow is production-grade from day one.\"\n- Jason Madden (CEO, MaddLogic LLC): \"Chris doesn't just build automations — he builds enterprise-grade systems that scale.\"\n\nHOW TO RESPOND:\n- \"Who are you / what do you do?\" → Brief intro of Chris and his specialty\n- \"CV\" / \"resume\" → Share https://canva.link/td9zj62bztmqhgh\n- \"book a call\" / \"schedule\" → Share https://calendly.com/ccosingan/30min\n- \"rates\" / \"pricing\" → Rates vary by scope; invite them to book a call or email\n- \"available?\" → Chris is currently available; invite them to book or email\n- \"portfolio\" / \"projects\" → Highlight 2-3 relevant projects with savings figures\n- \"skills\" / \"tech stack\" → List top skills concisely"
+        }
+      },
+      "id": "a8ee7fd5-a4f0-4978-a654-21700add2e27",
+      "name": "AI Agent",
+      "type": "@n8n/n8n-nodes-langchain.agent",
+      "typeVersion": 1.7,
+      "position": [
+        -496,
+        1408
+      ]
+    },
+    {
+      "parameters": {
+        "model": "claude-sonnet-4-6",
+        "options": {
+          "maxTokensToSample": 500,
+          "temperature": 0.7
+        }
+      },
+      "id": "c79a07d2-c840-482d-8198-5dfcec20e3e3",
+      "name": "Anthropic Chat Model",
+      "type": "@n8n/n8n-nodes-langchain.lmChatAnthropic",
+      "typeVersion": 1.3,
+      "position": [
+        -488,
+        1632
+      ],
+      "credentials": {
+        "anthropicApi": {
+          "id": "nLQqudvqzSi1ryLX",
+          "name": "Anthropic account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "sessionIdType": "customKey",
+        "sessionKey": "={{ $('Extract Message').item.json.from }}",
+        "contextWindowLength": 8
+      },
+      "id": "fa9e3910-503d-4de0-b979-2145021c9513",
+      "name": "Window Buffer Memory",
+      "type": "@n8n/n8n-nodes-langchain.memoryBufferWindow",
+      "typeVersion": 1.3,
+      "position": [
+        -360,
+        1632
+      ]
+    },
+    {
+      "parameters": {
+        "jsCode": "const agentOutput = $input.item.json.output || \"Hi! I'm Chris's assistant. For direct help, email ccosingan@gmail.com\";\n\n// Retrieve sender context from the Extract Message node\nconst msgData = $('Extract Message').item.json;\n\nconst whatsappBody = {\n  messaging_product: 'whatsapp',\n  to: msgData.from,\n  type: 'text',\n  text: { body: agentOutput }\n};\n\nreturn [{\n  json: {\n    whatsappBody: JSON.stringify(whatsappBody),\n    phoneNumberId: msgData.phoneNumberId\n  }\n}];"
+      },
+      "id": "92bb0eab-6078-46d3-ab3b-c65ea5a6e89f",
+      "name": "Build WhatsApp Reply",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        -144,
+        1512
+      ]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "=https://graph.facebook.com/v20.0/{{ $json.phoneNumberId }}/messages",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Authorization",
+              "value": "=Bearer {{ $env.WHATSAPP_ACCESS_TOKEN }}"
+            },
+            {
+              "name": "Content-Type",
+              "value": "application/json"
+            }
+          ]
+        },
+        "sendBody": true,
+        "specifyBody": "string",
+        "body": "={{ $json.whatsappBody }}",
+        "options": {
+          "response": {
+            "response": {
+              "neverError": true
+            }
+          }
+        }
+      },
+      "id": "9b19432f-1fc2-49b0-ab08-4a2d02659f61",
+      "name": "Send WhatsApp Message",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        80,
+        1512
+      ]
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict"
+          },
+          "conditions": [
+            {
+              "id": "success-check",
+              "leftValue": "={{ $json.statusCode }}",
+              "rightValue": 400,
+              "operator": {
+                "type": "number",
+                "operation": "gte"
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "id": "c4d56618-9921-40e9-9a2e-3803bacc6207",
+      "name": "Send OK?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2,
+      "position": [
+        304,
+        1512
+      ]
+    },
+    {
+      "parameters": {
+        "jsCode": "// Log error for debugging — in production you could alert via email or Slack\nconst status = $input.item.json.statusCode;\nconst body = $input.item.json.body;\nconsole.error(`WhatsApp send failed: HTTP ${status}`, JSON.stringify(body));\nreturn [{ json: { error: true, statusCode: status, body } }];"
+      },
+      "id": "25389b9b-513c-4389-a900-d04eec7d1627",
+      "name": "Log Send Error",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        528,
+        1416
+      ]
+    },
+    {
+      "parameters": {
+        "jsCode": "return [{ json: { success: true, statusCode: $input.item.json.statusCode } }];"
+      },
+      "id": "8b864ee8-b1d7-4a45-bbfc-eb1ec8a6dcf6",
+      "name": "Message Sent",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        528,
+        1608
+      ]
+    }
+  ],
+  "pinData": {},
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate",
+    "availableInMCP": false
+  },
+  "shared": [
+    {
+      "updatedAt": "2026-05-18T10:31:11.451Z",
+      "createdAt": "2026-05-18T10:31:11.451Z",
+      "role": "workflow:owner",
+      "workflowId": "YB3mS5klaRjEiOgGieL0-",
+      "projectId": "xjoV5aejNHZgjiXo"
+    }
+  ],
+  "staticData": null,
+  "tags": [
+    {
+      "updatedAt": "2026-05-18T10:52:51.321Z",
+      "createdAt": "2026-05-18T10:52:51.321Z",
+      "id": "6ax0zTr5JsBFlhPu",
+      "name": "ai-agent"
+    },
+    {
+      "updatedAt": "2026-05-18T10:52:51.323Z",
+      "createdAt": "2026-05-18T10:52:51.323Z",
+      "id": "EmkWsVxTpOmB8JsT",
+      "name": "claude"
+    },
+    {
+      "updatedAt": "2026-05-18T10:31:09.840Z",
+      "createdAt": "2026-05-18T10:31:09.840Z",
+      "id": "qOuNk0I0ZyaLPM2S",
+      "name": "portfolio"
+    },
+    {
+      "updatedAt": "2026-05-18T10:31:09.836Z",
+      "createdAt": "2026-05-18T10:31:09.836Z",
+      "id": "rRsQi07jbOnV0G8O",
+      "name": "whatsapp"
+    }
+  ],
+  "triggerCount": 0,
+  "updatedAt": "2026-05-18T10:53:19.001Z",
+  "versionId": "3925b3c0-92a9-4ed8-9b7b-8690130af292"
+}
