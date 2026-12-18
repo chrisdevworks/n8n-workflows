@@ -1,0 +1,305 @@
+{
+  "active": false,
+  "activeVersion": null,
+  "activeVersionId": null,
+  "connections": {
+    "When clicking ‘Execute workflow’": {
+      "main": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Error Trigger": {
+      "main": [
+        [
+          {
+            "node": "Append row in sheet",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Send a message",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Append row in sheet": {
+      "main": [
+        []
+      ]
+    },
+    "When chat message received": {
+      "main": [
+        [
+          {
+            "node": "AI Agent2",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "OpenRouter Chat Model": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "AI Agent2",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Google Gemini Chat Model": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "AI Agent2",
+            "type": "ai_languageModel",
+            "index": 1
+          }
+        ]
+      ]
+    }
+  },
+  "createdAt": "2026-02-01T11:28:46.284Z",
+  "id": "2trIKaUVGjKhYHwUeip4R",
+  "isArchived": false,
+  "meta": {
+    "templateCredsSetupCompleted": true
+  },
+  "name": "Error Handling",
+  "nodes": [
+    {
+      "parameters": {},
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        0,
+        160
+      ],
+      "id": "fb919994-6a19-445c-a651-d4f8146190ec",
+      "name": "When clicking ‘Execute workflow’"
+    },
+    {
+      "parameters": {},
+      "type": "n8n-nodes-base.errorTrigger",
+      "typeVersion": 1,
+      "position": [
+        -864,
+        416
+      ],
+      "id": "42f15dc5-0c97-41c9-a328-9c429e918b6a",
+      "name": "Error Trigger"
+    },
+    {
+      "parameters": {
+        "content": "## 1) Error Workflow \n\nUsing the Error Handling node it can capture all errors from all the nodes. No connection needed.",
+        "height": 672,
+        "width": 784,
+        "color": 4
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        -1040,
+        0
+      ],
+      "typeVersion": 1,
+      "id": "b1ebd69c-1331-4f42-9b70-d3f418584fc3",
+      "name": "Sticky Note"
+    },
+    {
+      "parameters": {
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.agent",
+      "typeVersion": 3.1,
+      "position": [
+        176,
+        160
+      ],
+      "id": "0285c26b-e289-4487-a439-5a6f8d0790f0",
+      "name": "AI Agent"
+    },
+    {
+      "parameters": {
+        "operation": "append",
+        "documentId": {
+          "__rl": true,
+          "mode": "list",
+          "value": ""
+        },
+        "sheetName": {
+          "__rl": true,
+          "mode": "list",
+          "value": ""
+        }
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        -640,
+        320
+      ],
+      "id": "913a35d1-0221-4fbe-b832-680791840e4c",
+      "name": "Append row in sheet",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "eoMqcHVYVy8MoSYF",
+          "name": "Google Sheets account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "otherOptions": {}
+      },
+      "type": "n8n-nodes-base.slack",
+      "typeVersion": 2.4,
+      "position": [
+        -640,
+        512
+      ],
+      "id": "ab4579dd-adda-41ed-a480-7dc21d3a3462",
+      "name": "Send a message",
+      "webhookId": "cab89ddd-d369-4eb3-b703-86da51e534b6"
+    },
+    {
+      "parameters": {
+        "content": "## 2) Retry on Failure\n\nWithin any node go to Settings --> Retry on Fail (Max Tries, Wait time, etc.)",
+        "height": 672,
+        "width": 784,
+        "color": 5
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        -128,
+        0
+      ],
+      "typeVersion": 1,
+      "id": "9ebd3da5-9245-4b51-b2d6-8cca076c7917",
+      "name": "Sticky Note1"
+    },
+    {
+      "parameters": {
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.agent",
+      "typeVersion": 3.1,
+      "position": [
+        -848,
+        144
+      ],
+      "id": "440c89f8-c589-415e-9b53-32d0a82d99bb",
+      "name": "AI Agent1"
+    },
+    {
+      "parameters": {
+        "content": "## 3) Fallback LLM\n\nBy having the option ***Enable Fallback Model*** in the **AI Agent** we can have a backup model in case the default model fails to run. Here if OpenRouter model fails Gemini will run instead.",
+        "height": 672,
+        "width": 784,
+        "color": 4
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        768,
+        0
+      ],
+      "typeVersion": 1,
+      "id": "4bf59ea6-b215-4fec-a4d4-aa98719ba8ec",
+      "name": "Sticky Note2"
+    },
+    {
+      "parameters": {
+        "needsFallback": true,
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.agent",
+      "typeVersion": 3.1,
+      "position": [
+        1088,
+        160
+      ],
+      "id": "680aeafe-f76f-46c9-a859-660229c3c4df",
+      "name": "AI Agent2"
+    },
+    {
+      "parameters": {
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.chatTrigger",
+      "typeVersion": 1.4,
+      "position": [
+        864,
+        160
+      ],
+      "id": "029bba9e-5395-41e2-a529-3860c7914f3c",
+      "name": "When chat message received",
+      "webhookId": "be4fc86e-31cb-402a-a055-e15dd36f45d2"
+    },
+    {
+      "parameters": {
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.lmChatOpenRouter",
+      "typeVersion": 1,
+      "position": [
+        1008,
+        384
+      ],
+      "id": "9acf98a0-9163-44ba-81b3-4f75e5c0885a",
+      "name": "OpenRouter Chat Model",
+      "credentials": {
+        "openRouterApi": {
+          "id": "7S9cKMewYvD9pDt8",
+          "name": "OpenRouter account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.lmChatGoogleGemini",
+      "typeVersion": 1,
+      "position": [
+        1136,
+        384
+      ],
+      "id": "92bf755c-027b-40d2-bd0f-5e604956208b",
+      "name": "Google Gemini Chat Model",
+      "credentials": {
+        "googlePalmApi": {
+          "id": "q2OL1kDs7kbTbaP4",
+          "name": "Google Gemini(PaLM) Api account"
+        }
+      }
+    }
+  ],
+  "pinData": {},
+  "settings": {
+    "executionOrder": "v1",
+    "availableInMCP": false
+  },
+  "shared": [
+    {
+      "updatedAt": "2026-02-01T11:28:46.286Z",
+      "createdAt": "2026-02-01T11:28:46.286Z",
+      "role": "workflow:owner",
+      "workflowId": "2trIKaUVGjKhYHwUeip4R",
+      "projectId": "xjoV5aejNHZgjiXo"
+    }
+  ],
+  "staticData": null,
+  "tags": [],
+  "triggerCount": 0,
+  "updatedAt": "2026-02-01T12:05:41.048Z",
+  "versionId": "547d8bcf-c70e-4f4d-9c1c-174d70583c4c"
+}
