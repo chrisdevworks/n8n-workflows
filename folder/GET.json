@@ -1,0 +1,102 @@
+{
+  "active": false,
+  "activeVersion": null,
+  "activeVersionId": null,
+  "connections": {
+    "HTTP Request1": {
+      "main": [
+        []
+      ]
+    },
+    "Start": {
+      "main": [
+        [
+          {
+            "node": "HTTP Request1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "createdAt": "2026-01-23T10:17:50.638Z",
+  "id": "GrVPBzTrGQnxAZEC",
+  "isArchived": false,
+  "meta": null,
+  "name": "GET",
+  "nodes": [
+    {
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.3,
+      "position": [
+        448,
+        -224
+      ],
+      "id": "c929ab08-7da8-4540-b05d-16f28c4fa7de",
+      "name": "HTTP Request1",
+      "disabled": false,
+      "parameters": {
+        "preBuiltAgentsCalloutHttpRequest": "",
+        "curlImport": "",
+        "method": "GET",
+        "url": "https://jsearch.p.rapidapi.com/search?query=developer%20jobs%20in%20chicago&page=1&num_pages=1&country=us&date_posted=all",
+        "authentication": "none",
+        "provideSslCertificates": false,
+        "sendQuery": false,
+        "sendHeaders": true,
+        "specifyHeaders": "keypair",
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "x-rapidapi-host",
+              "value": "jsearch.p.rapidapi.com"
+            },
+            {
+              "name": "x-rapidapi-key",
+              "value": "***SANITIZED***"
+            }
+          ]
+        },
+        "sendBody": false,
+        "options": {},
+        "infoMessage": ""
+      },
+      "issues": {},
+      "onError": "stopWorkflow",
+      "alwaysOutputData": false
+    },
+    {
+      "id": "3332cde4-d5a4-4718-9d84-4a3a6a1b7f3b",
+      "typeVersion": 1.1,
+      "name": "Start",
+      "type": "n8n-nodes-base.executeWorkflowTrigger",
+      "position": [
+        240,
+        -224
+      ],
+      "parameters": {
+        "inputSource": "passthrough"
+      }
+    }
+  ],
+  "pinData": null,
+  "settings": {
+    "executionOrder": "v1",
+    "availableInMCP": false
+  },
+  "shared": [
+    {
+      "updatedAt": "2026-01-23T10:17:50.640Z",
+      "createdAt": "2026-01-23T10:17:50.640Z",
+      "role": "workflow:owner",
+      "workflowId": "GrVPBzTrGQnxAZEC",
+      "projectId": "xjoV5aejNHZgjiXo"
+    }
+  ],
+  "staticData": null,
+  "tags": [],
+  "triggerCount": 0,
+  "updatedAt": "2026-01-23T10:17:50.638Z",
+  "versionId": "196790ec-ef00-4848-ab2d-137337e55901"
+}
