@@ -1,0 +1,313 @@
+{
+  "active": false,
+  "activeVersion": null,
+  "activeVersionId": null,
+  "connections": {
+    "Webhook": {
+      "main": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "AI Agent": {
+      "main": [
+        [
+          {
+            "node": "Switch",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Switch": {
+      "main": [
+        [
+          {
+            "node": "Emergency",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Routine",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Emergency": {
+      "main": [
+        [
+          {
+            "node": "Send Confirmation",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Routine": {
+      "main": [
+        [
+          {
+            "node": "Send Confirmation",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Send Confirmation": {
+      "main": [
+        [
+          {
+            "node": "Logs in ticketing system",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "createdAt": "2026-09-06T22:39:51.384Z",
+  "id": "1Ee3AW250q95BfzcOFZiM",
+  "isArchived": false,
+  "meta": null,
+  "name": "Maintenance Request Agent",
+  "nodes": [
+    {
+      "parameters": {
+        "content": "## Maintenance Request Agent\n\nTenant submits maintenance request\n    ↓\nAI agent categorizes urgency (emergency vs routine)\n    ↓\nIf emergency: calls property manager immediately\nIf routine: assigns to contractor queue\n    ↓\nSends confirmation to tenant with timeline\n    ↓\nLogs in ticketing system",
+        "height": 288,
+        "width": 528
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        -672,
+        -208
+      ],
+      "typeVersion": 1,
+      "id": "0b8714d4-652e-4484-be81-1082a5ab347c",
+      "name": "Sticky Note"
+    },
+    {
+      "parameters": {
+        "path": "c34a926b-4a45-43ef-afb3-05cc944330e6",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2.1,
+      "position": [
+        -48,
+        -96
+      ],
+      "id": "b35fad78-4b2f-4a55-8399-eeab6f590818",
+      "name": "Webhook",
+      "webhookId": "c34a926b-4a45-43ef-afb3-05cc944330e6"
+    },
+    {
+      "parameters": {},
+      "type": "n8n-nodes-base.typeformTrigger",
+      "typeVersion": 1.1,
+      "position": [
+        -48,
+        224
+      ],
+      "id": "5eb5dec7-836a-4804-b5c3-517cf2313112",
+      "name": "Typeform Trigger",
+      "webhookId": "143fbc4b-d9b6-412b-b8ce-353e50c9e442"
+    },
+    {
+      "parameters": {
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.agent",
+      "typeVersion": 3.1,
+      "position": [
+        176,
+        -96
+      ],
+      "id": "2d352a3c-1dcc-472c-85ee-666f57bcadd5",
+      "name": "AI Agent"
+    },
+    {
+      "parameters": {
+        "rules": {
+          "values": [
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 3
+                },
+                "conditions": [
+                  {
+                    "leftValue": "emergency",
+                    "rightValue": "emergency",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals"
+                    },
+                    "id": "c348fa45-3b75-459d-977d-34650ed3f6dd"
+                  }
+                ],
+                "combinator": "and"
+              }
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 3
+                },
+                "conditions": [
+                  {
+                    "id": "ebffd0b1-4cd5-4d84-a236-1b1c3d9c7232",
+                    "leftValue": "routine",
+                    "rightValue": "",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals",
+                      "name": "filter.operator.equals"
+                    }
+                  }
+                ],
+                "combinator": "and"
+              }
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.switch",
+      "typeVersion": 3.4,
+      "position": [
+        528,
+        -96
+      ],
+      "id": "7b958a7c-1087-4516-89fc-038a0d495d0c",
+      "name": "Switch"
+    },
+    {
+      "parameters": {
+        "options": {}
+      },
+      "type": "n8n-nodes-base.gmail",
+      "typeVersion": 2.2,
+      "position": [
+        976,
+        -96
+      ],
+      "id": "e19c7715-a918-4ef7-bad2-c26d20009f07",
+      "name": "Send Confirmation",
+      "webhookId": "98fd9d49-06df-4104-96e1-56f027dd4b45",
+      "credentials": {
+        "gmailOAuth2": {
+          "id": "UbbRrBrtGzBA5eTY",
+          "name": "Gmail account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "options": {}
+      },
+      "type": "n8n-nodes-base.gmail",
+      "typeVersion": 2.2,
+      "position": [
+        752,
+        -192
+      ],
+      "id": "6c70c54a-dfd8-47d7-94bd-a90cd29b4ea4",
+      "name": "Emergency",
+      "webhookId": "98fd9d49-06df-4104-96e1-56f027dd4b45",
+      "credentials": {
+        "gmailOAuth2": {
+          "id": "UbbRrBrtGzBA5eTY",
+          "name": "Gmail account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "options": {}
+      },
+      "type": "n8n-nodes-base.gmail",
+      "typeVersion": 2.2,
+      "position": [
+        752,
+        0
+      ],
+      "id": "a04a684f-80a7-4654-adc5-1931fa34fc45",
+      "name": "Routine",
+      "webhookId": "98fd9d49-06df-4104-96e1-56f027dd4b45",
+      "credentials": {
+        "gmailOAuth2": {
+          "id": "UbbRrBrtGzBA5eTY",
+          "name": "Gmail account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "operation": "append",
+        "documentId": {
+          "__rl": true,
+          "mode": "list",
+          "value": ""
+        },
+        "sheetName": {
+          "__rl": true,
+          "mode": "list",
+          "value": ""
+        }
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        1200,
+        -96
+      ],
+      "id": "2080acc4-7ef2-4e41-bb7a-0d3a3df1ccdc",
+      "name": "Logs in ticketing system",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "eoMqcHVYVy8MoSYF",
+          "name": "Google Sheets account"
+        }
+      }
+    }
+  ],
+  "pinData": {},
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate",
+    "availableInMCP": false
+  },
+  "shared": [
+    {
+      "updatedAt": "2026-09-06T22:39:51.387Z",
+      "createdAt": "2026-09-06T22:39:51.387Z",
+      "role": "workflow:owner",
+      "workflowId": "1Ee3AW250q95BfzcOFZiM",
+      "projectId": "xjoV5aejNHZgjiXo"
+    }
+  ],
+  "staticData": null,
+  "tags": [],
+  "triggerCount": 0,
+  "updatedAt": "2026-09-06T22:47:42.244Z",
+  "versionId": "147b41ef-4912-4b5d-9dcb-7c36dfb5a08d"
+}
