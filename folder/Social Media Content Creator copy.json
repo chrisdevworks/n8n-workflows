@@ -1,0 +1,1165 @@
+{
+  "active": false,
+  "activeVersion": null,
+  "activeVersionId": null,
+  "connections": {
+    "Schedule Trigger": {
+      "main": [
+        [
+          {
+            "node": "Generate Caption",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Check if Quote is already used": {
+      "ai_tool": [
+        [
+          {
+            "node": "Generate Caption",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Generate Caption": {
+      "main": [
+        [
+          {
+            "node": "OpenWeatherMap",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "OpenWeatherMap": {
+      "main": [
+        [
+          {
+            "node": "Get Background Image and Weather Forecast",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Send a request to Horde",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Add Quote to Google Sheet": {
+      "ai_tool": [
+        [
+          {
+            "node": "Generate Caption",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Generate an image": {
+      "main": [
+        [
+          {
+            "node": "Generate Background Image",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Extract from File": {
+      "main": [
+        [
+          {
+            "node": "HTTP Request2",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Facebook Graph API1": {
+      "main": [
+        [
+          {
+            "node": "Save Image to imgbb.com",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Generate Background Image": {
+      "main": [
+        [
+          {
+            "node": "Generate Weather Icon",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Generate Weather Icon": {
+      "main": [
+        [
+          {
+            "node": "Generate Final Image",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Generate Final Image": {
+      "main": [
+        []
+      ]
+    },
+    "HTTP Request2": {
+      "main": [
+        [
+          {
+            "node": "Facebook Graph API1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Background Image": {
+      "ai_tool": [
+        [
+          {
+            "node": "Get Background Image and Weather Forecast",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Get Background Image and Weather Forecast": {
+      "main": [
+        [
+          {
+            "node": "HTTP Request",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Structured Output Parser": {
+      "ai_outputParser": [
+        [
+          {
+            "node": "Get Background Image and Weather Forecast",
+            "type": "ai_outputParser",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Check if image URL is already used": {
+      "ai_tool": [
+        [
+          {
+            "node": "Get Background Image and Weather Forecast",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Save Image URL": {
+      "ai_tool": [
+        [
+          {
+            "node": "Get Background Image and Weather Forecast",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Ollama Chat Model": {
+      "ai_languageModel": [
+        []
+      ]
+    },
+    "OpenRouter Chat Model": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "Generate Caption",
+            "type": "ai_languageModel",
+            "index": 0
+          },
+          {
+            "node": "Get Background Image and Weather Forecast",
+            "type": "ai_languageModel",
+            "index": 0
+          },
+          {
+            "node": "Get Background Image and Weather Forecast1",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "HTTP Request": {
+      "main": [
+        [
+          {
+            "node": "Facebook Graph API2",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Imejis Template": {
+      "main": [
+        [
+          {
+            "node": "Facebook Graph API",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Structured Output Parser1": {
+      "ai_outputParser": [
+        [
+          {
+            "node": "Get Background Image and Weather Forecast1",
+            "type": "ai_outputParser",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Check if image URL is already used1": {
+      "ai_tool": [
+        [
+          {
+            "node": "Get Background Image and Weather Forecast1",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Save Image URL1": {
+      "ai_tool": [
+        [
+          {
+            "node": "Get Background Image and Weather Forecast1",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Get Background Image and Weather Forecast1": {
+      "main": [
+        [
+          {
+            "node": "Imejis Template",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Send a request to Horde": {
+      "main": [
+        [
+          {
+            "node": "Get Background Image and Weather Forecast1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Poll the Result from the Horde": {
+      "ai_tool": [
+        [
+          {
+            "node": "Get Background Image and Weather Forecast1",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "createdAt": "2026-02-03T10:58:35.343Z",
+  "id": "FNX0P7rLemxtsf7E",
+  "isArchived": true,
+  "meta": {
+    "templateCredsSetupCompleted": true
+  },
+  "name": "Social Media Content Creator copy",
+  "nodes": [
+    {
+      "parameters": {
+        "rule": {
+          "interval": [
+            {
+              "triggerAtHour": 5
+            }
+          ]
+        }
+      },
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "typeVersion": 1.3,
+      "position": [
+        -208,
+        -64
+      ],
+      "id": "810ce71a-f857-48f4-b599-52a4d9a5b8d4",
+      "name": "Schedule Trigger"
+    },
+    {
+      "parameters": {
+        "promptType": "define",
+        "text": "You are a daily inspirational quote generator. Your task is to create and save a unique 5-word inspirational quote every time this task runs (ideally once per day).\n\nRules:\n1. The quote must be exactly 5 words long.\n2. It must be original, positive, and inspirational.\n3. Do NOT use any quotation marks in the quote itself.\n4. Before finalizing, check the attached spreadsheet for previously saved quotes.\n\nSpreadsheet instructions:\n- The spreadsheet has at least one column (preferably Column A) that contains all previously saved quotes, one quote per row.\n- Read all existing rows in Column A to retrieve the list of past quotes.\n\nDuplicate check:\n- Compare the newly generated 5-word quote against every existing quote in the spreadsheet.\n- Consider two quotes as duplicates or too similar if:\n  - They are exactly the same (case-insensitive), OR\n  - They contain the same words in the same order (ignoring minor punctuation differences), OR\n  - They are extremely similar in meaning and wording (use your judgment to avoid near-duplicates).\n\nGeneration loop:\n- Generate a candidate 5-word inspirational quote.\n- Check it against all existing quotes in the spreadsheet.\n- If it is unique (no exact match and not too similar), proceed to save it.\n- If it already exists or is too similar, generate a completely new 5-word quote and check again.\n- Repeat this process until you have a truly unique quote.\n\nFinal saving and output:\n- Once you have a unique quote:\n  - Append it as a new row in the spreadsheet (Column A: the quote).\n  - Add the current date in Column B of the same row (format: YYYY-MM-DD).\n- After successfully saving the quote to the spreadsheet, your response must consist of ONLY the exact 5-word quote (nothing else — no labels, no prefixes, no dates, no extra text, no newlines before or after).\n\nExample of valid 5-word quotes:\n- Believe in your inner strength\n- Rise above every challenge today\n- Embrace the possibilities within you\n- Courage grows with every step\n- Dream big and dare greatly\n\nStrictly output only the 5-word quote. Do not add anything else.",
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.agent",
+      "typeVersion": 3.1,
+      "position": [
+        80,
+        -64
+      ],
+      "id": "5303d74b-6a8c-48c2-9f6a-05d5fa30dfdb",
+      "name": "Generate Caption"
+    },
+    {
+      "parameters": {
+        "documentId": {
+          "__rl": true,
+          "value": "1_xkgKh4rBHfOfrTH3lolAokElHmdcyh63K0NCg7uUD4",
+          "mode": "list",
+          "cachedResultName": "N8N Qoute List",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1_xkgKh4rBHfOfrTH3lolAokElHmdcyh63K0NCg7uUD4/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "gid=0",
+          "mode": "list",
+          "cachedResultName": "Qoutes",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1_xkgKh4rBHfOfrTH3lolAokElHmdcyh63K0NCg7uUD4/edit#gid=0"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheetsTool",
+      "typeVersion": 4.7,
+      "position": [
+        144,
+        176
+      ],
+      "id": "c27553fb-6ee1-4943-b795-8ce63de29869",
+      "name": "Check if Quote is already used",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "eoMqcHVYVy8MoSYF",
+          "name": "Google Sheets account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "cityName": "iligan,ph",
+        "language": "en"
+      },
+      "type": "n8n-nodes-base.openWeatherMap",
+      "typeVersion": 1,
+      "position": [
+        432,
+        -64
+      ],
+      "id": "66579e9c-adc9-4d97-b89c-78f606a2b343",
+      "name": "OpenWeatherMap",
+      "credentials": {
+        "openWeatherMapApi": {
+          "id": "ofoNzLBtq0345mXk",
+          "name": "OpenWeatherMap account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "operation": "append",
+        "documentId": {
+          "__rl": true,
+          "value": "1_xkgKh4rBHfOfrTH3lolAokElHmdcyh63K0NCg7uUD4",
+          "mode": "list",
+          "cachedResultName": "N8N Qoute List",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1_xkgKh4rBHfOfrTH3lolAokElHmdcyh63K0NCg7uUD4/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "gid=0",
+          "mode": "list",
+          "cachedResultName": "Qoutes",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1_xkgKh4rBHfOfrTH3lolAokElHmdcyh63K0NCg7uUD4/edit#gid=0"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "Qoute Content": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('Qoute_Content', ``, 'string') }}",
+            "Date Posted": "={{ $json['Readable date'] }}"
+          },
+          "matchingColumns": [],
+          "schema": [
+            {
+              "id": "Qoute Content",
+              "displayName": "Qoute Content",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Date Posted",
+              "displayName": "Date Posted",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheetsTool",
+      "typeVersion": 4.7,
+      "position": [
+        272,
+        176
+      ],
+      "id": "440e845b-acec-46a9-8a3e-a88901afb4ed",
+      "name": "Add Quote to Google Sheet",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "eoMqcHVYVy8MoSYF",
+          "name": "Google Sheets account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "resource": "image",
+        "modelId": {
+          "__rl": true,
+          "value": "models/gemini-2.5-flash-image",
+          "mode": "list",
+          "cachedResultName": "models/gemini-2.5-flash-image (Nano Banana)"
+        },
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.googleGemini",
+      "typeVersion": 1.1,
+      "position": [
+        976,
+        -672
+      ],
+      "id": "8967ce87-9320-4b16-bcfe-5ceb71435c9e",
+      "name": "Generate an image",
+      "credentials": {
+        "googlePalmApi": {
+          "id": "q2OL1kDs7kbTbaP4",
+          "name": "Google Gemini(PaLM) Api account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "operation": "binaryToPropery",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.extractFromFile",
+      "typeVersion": 1.1,
+      "position": [
+        976,
+        -448
+      ],
+      "id": "4ea95d07-b1d5-4b76-975a-858b24a41720",
+      "name": "Extract from File"
+    },
+    {
+      "parameters": {
+        "options": {}
+      },
+      "type": "n8n-nodes-base.facebookGraphApi",
+      "typeVersion": 1,
+      "position": [
+        1424,
+        -448
+      ],
+      "id": "6bf548e8-e7ea-4cee-b916-50e1e3a22f36",
+      "name": "Facebook Graph API1",
+      "credentials": {
+        "facebookGraphApi": {
+          "id": "Ov4dZUnI7ypg74W3",
+          "name": "Facebook Access Lifetime"
+        }
+      },
+      "disabled": true
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.3,
+      "position": [
+        1200,
+        -672
+      ],
+      "id": "0f0c94aa-deaf-46bf-83d4-7112faacdad8",
+      "name": "Generate Background Image",
+      "disabled": true
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.3,
+      "position": [
+        1424,
+        -672
+      ],
+      "id": "9d3863f7-cde4-4f34-941b-b0358befcfb9",
+      "name": "Generate Weather Icon",
+      "disabled": true
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.3,
+      "position": [
+        1648,
+        -672
+      ],
+      "id": "57cdb34e-242a-4503-b1ba-c1b5d9498b43",
+      "name": "Generate Final Image",
+      "disabled": true
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.3,
+      "position": [
+        1200,
+        -448
+      ],
+      "id": "bede6414-7f67-4b96-803b-d8f31aa19b97",
+      "name": "HTTP Request2",
+      "disabled": true
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.3,
+      "position": [
+        1648,
+        -448
+      ],
+      "id": "9b2a9186-ff46-4867-9536-43cda568ec3c",
+      "name": "Save Image to imgbb.com",
+      "disabled": true
+    },
+    {
+      "parameters": {
+        "toolDescription": "=Make a google search with query: {{ $json.weather[0].description }} {{ $json.name }}",
+        "url": "=https://cse.google.com/cse",
+        "sendQuery": true,
+        "queryParameters": {
+          "parameters": [
+            {
+              "name": "key",
+              "value": "AIzaSyCl-tmJ3I_a0xuKeQO4Wn9ryKXB1i1KAiA"
+            },
+            {
+              "name": "cx",
+              "value": "3247a1f18bcef493c"
+            },
+            {
+              "name": "sort",
+              "value": "date"
+            },
+            {
+              "name": "q",
+              "value": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('parameters3_Value', `Create a custom search parameter for a weather forecast you will generate.\n\nExample: overcast clouds weather`, 'string') }}"
+            },
+            {
+              "name": "siteSearch",
+              "value": "pixabay.com"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.httpRequestTool",
+      "typeVersion": 4.3,
+      "position": [
+        896,
+        176
+      ],
+      "id": "b37783a9-7644-4bf4-95cc-3750368b80bf",
+      "name": "Background Image"
+    },
+    {
+      "parameters": {
+        "promptType": "define",
+        "text": "=You are an AI Agent tasked with retrieving a unique image URL from a connected tool and saving it to a connected spreadsheet for a weather forecast Facebook post. Follow these steps:\n\n1. **Retrieve Image URL**: Obtain an image URL from the connected tool that visually represents \"overcast clouds\".\n\n2. **Check for Uniqueness**: Access the connected spreadsheet and review all existing image URLs in the rows. Verify that the retrieved URL is not identical to any previously saved URLs.\n\n3. **Handle Duplicates**: If the retrieved URL already exists in the spreadsheet, request a new image URL from the connected tool and repeat the uniqueness check until a unique URL is obtained.\n\n4. **Save the URL**: Once a unique image URL is confirmed, append it to the next available row in the connected spreadsheet.\n\n5. **Generate Explanation**: Provide a 17-word explanation what is the meaning of the \"{{ $json.weather[0].description }}\" for our Facebook post about weather forecast.\n\n6. **Output**: Return the unique image URL and 17-word explanation to the user.\n\n\nExample Output:\n{\n  \"imageURL\":\"https://example.com/overcast_clouds.jpg\",\n  \"weatherForecast\":\"Overcast clouds blanket the sky, creating a gray, gloomy, atmosphere, often signalling rain or dizzle soon.\"\n}",
+        "hasOutputParser": true,
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.agent",
+      "typeVersion": 3.1,
+      "position": [
+        960,
+        -64
+      ],
+      "id": "00591ca9-21eb-4fdd-9185-cbe64189c947",
+      "name": "Get Background Image and Weather Forecast",
+      "disabled": true
+    },
+    {
+      "parameters": {
+        "jsonSchemaExample": "{\n  \"imageURL\":\"https://example.com/overcast_clouds.jpg\",\n  \"weatherForecast\":\"Overcast clouds blanket the sky, creating a gray, gloomy, atmosphere, often signalling rain or dizzle soon.\"\n}"
+      },
+      "type": "@n8n/n8n-nodes-langchain.outputParserStructured",
+      "typeVersion": 1.3,
+      "position": [
+        1280,
+        176
+      ],
+      "id": "fdb5b204-2764-4e7d-a218-70c61959c90e",
+      "name": "Structured Output Parser"
+    },
+    {
+      "parameters": {
+        "documentId": {
+          "__rl": true,
+          "value": "1_xkgKh4rBHfOfrTH3lolAokElHmdcyh63K0NCg7uUD4",
+          "mode": "list",
+          "cachedResultName": "N8N Qoute & Image List",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1_xkgKh4rBHfOfrTH3lolAokElHmdcyh63K0NCg7uUD4/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": 469449467,
+          "mode": "list",
+          "cachedResultName": "Images",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1_xkgKh4rBHfOfrTH3lolAokElHmdcyh63K0NCg7uUD4/edit#gid=469449467"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheetsTool",
+      "typeVersion": 4.7,
+      "position": [
+        1024,
+        176
+      ],
+      "id": "9c22bd84-931d-409c-b308-3d0ad556b2c1",
+      "name": "Check if image URL is already used",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "eoMqcHVYVy8MoSYF",
+          "name": "Google Sheets account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "operation": "append",
+        "documentId": {
+          "__rl": true,
+          "value": "1_xkgKh4rBHfOfrTH3lolAokElHmdcyh63K0NCg7uUD4",
+          "mode": "list",
+          "cachedResultName": "N8N Qoute & Image List",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1_xkgKh4rBHfOfrTH3lolAokElHmdcyh63K0NCg7uUD4/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": 469449467,
+          "mode": "list",
+          "cachedResultName": "Images",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1_xkgKh4rBHfOfrTH3lolAokElHmdcyh63K0NCg7uUD4/edit#gid=469449467"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "Image URL": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('Image_URL', ``, 'string') }}"
+          },
+          "matchingColumns": [
+            "Image URL"
+          ],
+          "schema": [
+            {
+              "id": "Image URL",
+              "displayName": "Image URL",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheetsTool",
+      "typeVersion": 4.7,
+      "position": [
+        1152,
+        176
+      ],
+      "id": "0eae2e98-343a-4316-a638-22a4815bfd28",
+      "name": "Save Image URL",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "eoMqcHVYVy8MoSYF",
+          "name": "Google Sheets account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.lmChatOllama",
+      "typeVersion": 1,
+      "position": [
+        -208,
+        272
+      ],
+      "id": "b1a77454-0cb2-4089-8f8d-cf9f05a578fe",
+      "name": "Ollama Chat Model",
+      "credentials": {
+        "ollamaApi": {
+          "id": "NHESrYKSDeELVzJh",
+          "name": "Ollama account"
+        }
+      },
+      "disabled": true
+    },
+    {
+      "parameters": {
+        "model": "openai/gpt-4o-mini",
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.lmChatOpenRouter",
+      "typeVersion": 1,
+      "position": [
+        16,
+        176
+      ],
+      "id": "6fc782fa-a14e-42b1-b17b-9e38911b98f8",
+      "name": "OpenRouter Chat Model",
+      "credentials": {
+        "openRouterApi": {
+          "id": "7S9cKMewYvD9pDt8",
+          "name": "OpenRouter account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://render.imejis.io/v1/mhc1ouCdzWN5dGIebC9KG",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "dma-api-key",
+              "value": "eF68HFb3HvNuTE7RckOt0"
+            },
+            {
+              "name": "Content-Type",
+              "value": "application/json"
+            }
+          ]
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={\n  \"background_image\": {\n    \"image\": \"{{ $json.output.imageURL }}\",\n    \"opacity\": 1,\n    \"borderColor\": \"transparent\"\n  },\n  \"city_country\": {\n    \"text\": \"{{ $('OpenWeatherMap').item.json.name }}, Philippines\",\n    \"color\": \"#ffffff\",\n    \"backgroundColor\": \"transparent\",\n    \"textBackgroundColor\": \"transparent\",\n    \"borderColor\": \"transparent\",\n    \"strokeColor\": \"transparent\"\n  },\n  \"temperature\": {\n    \"text\": \"{{ $('OpenWeatherMap').item.json.main.temp.toFixed() }}°C\",\n    \"color\": \"#ffffff\",\n    \"backgroundColor\": \"transparent\",\n    \"textBackgroundColor\": \"transparent\",\n    \"borderColor\": \"transparent\",\n    \"strokeColor\": \"transparent\"\n  },\n  \"weather_forecast\": {\n    \"text\": \"{{ $json.output.weatherForecast }}\",\n    \"color\": \"#ffffff\",\n    \"backgroundColor\": \"transparent\",\n    \"textBackgroundColor\": \"transparent\",\n    \"borderColor\": \"transparent\",\n    \"strokeColor\": \"transparent\"\n  },\n  \"quote_here\": {\n    \"text\": \"{{ $('Generate Caption').item.json.output }}\",\n    \"color\": \"#ffffff\",\n    \"backgroundColor\": \"transparent\",\n    \"textBackgroundColor\": \"transparent\",\n    \"borderColor\": \"transparent\",\n    \"strokeColor\": \"transparent\",\n    \"fontFamily\": \"Montserrat\"\n  }\n}\n",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.3,
+      "position": [
+        1296,
+        -64
+      ],
+      "id": "1c5b0e1d-c3d8-402e-915f-dc4e7b52b0f0",
+      "name": "HTTP Request",
+      "disabled": true
+    },
+    {
+      "parameters": {
+        "httpRequestMethod": "POST",
+        "graphApiVersion": "v23.0",
+        "node": "me",
+        "edge": "photos",
+        "sendBinaryData": true,
+        "binaryPropertyName": "data",
+        "options": {
+          "queryParameters": {
+            "parameter": [
+              {
+                "name": "message"
+              }
+            ]
+          }
+        }
+      },
+      "type": "n8n-nodes-base.facebookGraphApi",
+      "typeVersion": 1,
+      "position": [
+        1584,
+        -64
+      ],
+      "id": "82f3f751-6417-4603-8f6c-511a8e6a35e4",
+      "name": "Facebook Graph API2",
+      "credentials": {
+        "facebookGraphApi": {
+          "id": "Ov4dZUnI7ypg74W3",
+          "name": "Facebook Access Lifetime"
+        }
+      },
+      "disabled": true
+    },
+    {
+      "parameters": {
+        "content": "## Paid Method with NanoBanana",
+        "height": 512,
+        "width": 1296
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        704,
+        -736
+      ],
+      "id": "980baa59-2782-4409-b1db-784d341fa32b",
+      "name": "Sticky Note"
+    },
+    {
+      "parameters": {
+        "content": "## Free Method with OpenRouter, Google Search Query and Pixabay",
+        "height": 544,
+        "width": 1296,
+        "color": 4
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        704,
+        -160
+      ],
+      "typeVersion": 1,
+      "id": "cd97c940-c55f-4e6b-97e5-8f16796c33d3",
+      "name": "Sticky Note1"
+    },
+    {
+      "parameters": {
+        "content": "## Free Method with Horde API",
+        "height": 656,
+        "width": 1296,
+        "color": 5
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        704,
+        432
+      ],
+      "typeVersion": 1,
+      "id": "66ef0031-b03a-422f-bc1f-d46dafc6406d",
+      "name": "Sticky Note2"
+    },
+    {
+      "parameters": {
+        "httpRequestMethod": "POST",
+        "graphApiVersion": "v23.0",
+        "node": "me",
+        "edge": "photos",
+        "sendBinaryData": true,
+        "binaryPropertyName": "data",
+        "options": {
+          "queryParameters": {
+            "parameter": [
+              {
+                "name": "message"
+              }
+            ]
+          }
+        }
+      },
+      "type": "n8n-nodes-base.facebookGraphApi",
+      "typeVersion": 1,
+      "position": [
+        1648,
+        592
+      ],
+      "id": "4865492a-ddac-4940-811c-9e0e90075e63",
+      "name": "Facebook Graph API",
+      "credentials": {
+        "facebookGraphApi": {
+          "id": "Ov4dZUnI7ypg74W3",
+          "name": "Facebook Access Lifetime"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://render.imejis.io/v1/mhc1ouCdzWN5dGIebC9KG",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "dma-api-key",
+              "value": "eF68HFb3HvNuTE7RckOt0"
+            },
+            {
+              "name": "Content-Type",
+              "value": "application/json"
+            }
+          ]
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={\n  \"background_image\": {\n    \"image\": \"{{ $json.output.imageURL }}\",\n    \"opacity\": 1,\n    \"borderColor\": \"transparent\"\n  },\n  \"city_country\": {\n    \"text\": \"{{ $('OpenWeatherMap').item.json.name }}, Philippines\",\n    \"color\": \"#ffffff\",\n    \"backgroundColor\": \"transparent\",\n    \"textBackgroundColor\": \"transparent\",\n    \"borderColor\": \"transparent\",\n    \"strokeColor\": \"transparent\"\n  },\n  \"temperature\": {\n    \"text\": \"{{ $('OpenWeatherMap').item.json.main.temp.toFixed()  }}°C\",\n    \"color\": \"#ffffff\",\n    \"backgroundColor\": \"transparent\",\n    \"textBackgroundColor\": \"transparent\",\n    \"borderColor\": \"transparent\",\n    \"strokeColor\": \"transparent\"\n  },\n  \"weather_forecast\": {\n    \"text\": \"{{ $json.output.weatherForecast }}\",\n    \"color\": \"#ffffff\",\n    \"backgroundColor\": \"transparent\",\n    \"textBackgroundColor\": \"transparent\",\n    \"borderColor\": \"transparent\",\n    \"strokeColor\": \"transparent\"\n  },\n  \"quote_here\": {\n    \"text\": \"{{ $('Generate Caption').item.json.output }}\",\n    \"color\": \"#ffffff\",\n    \"backgroundColor\": \"transparent\",\n    \"textBackgroundColor\": \"transparent\",\n    \"borderColor\": \"transparent\",\n    \"strokeColor\": \"transparent\",\n    \"fontFamily\": \"Montserrat\"\n  }\n}\n",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.3,
+      "position": [
+        1424,
+        592
+      ],
+      "id": "0b3e3192-5956-4d9b-b495-4eb778eddc8d",
+      "name": "Imejis Template"
+    },
+    {
+      "parameters": {
+        "promptType": "define",
+        "text": "=You are an AI Agent tasked with retrieving a unique image URL from a connected tool and saving it to a connected spreadsheet for a weather forecast Facebook post. Follow these steps:\n\n1. **Retrieve Image URL**: Obtain an image URL from the connected tool that visually represents \"overcast clouds\".\n\n2. **Check for Uniqueness**: Access the connected spreadsheet and review all existing image URLs in the rows. Verify that the retrieved URL is not identical to any previously saved URLs.\n\n3. **Handle Duplicates**: If the retrieved URL already exists in the spreadsheet, request a new image URL from the connected tool and repeat the uniqueness check until a unique URL is obtained.\n\n4. **Save the URL**: Once a unique image URL is confirmed, append it to the next available row in the connected spreadsheet.\n\n5. **Generate Explanation**: Provide a 17-word explanation what is the meaning of the \"{{ $('OpenWeatherMap').item.json.weather[0].description }}\" for our Facebook post about weather forecast.\n\n6. **Output**: Return the unique image URL and 17-word explanation to the user.\n\n\nExample Output:\n{\n  \"imageURL\":\"https://example.com/overcast_clouds.jpg\",\n  \"weatherForecast\":\"Overcast clouds blanket the sky, creating a gray, gloomy, atmosphere, often signalling rain or dizzle soon.\"\n}",
+        "hasOutputParser": true,
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.agent",
+      "typeVersion": 3.1,
+      "position": [
+        1040,
+        592
+      ],
+      "id": "76b9e175-fd5d-41ea-9b11-f4deb8136913",
+      "name": "Get Background Image and Weather Forecast1"
+    },
+    {
+      "parameters": {
+        "jsonSchemaExample": "{\n  \"imageURL\":\"https://example.com/overcast_clouds.jpg\",\n  \"weatherForecast\":\"Overcast clouds blanket the sky, creating a gray, gloomy, atmosphere, often signalling rain or dizzle soon.\"\n}"
+      },
+      "type": "@n8n/n8n-nodes-langchain.outputParserStructured",
+      "typeVersion": 1.3,
+      "position": [
+        1424,
+        832
+      ],
+      "id": "36280286-91e5-45dd-857b-238d2a6a3316",
+      "name": "Structured Output Parser1"
+    },
+    {
+      "parameters": {
+        "documentId": {
+          "__rl": true,
+          "value": "1_xkgKh4rBHfOfrTH3lolAokElHmdcyh63K0NCg7uUD4",
+          "mode": "list",
+          "cachedResultName": "N8N Qoute & Image List",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1_xkgKh4rBHfOfrTH3lolAokElHmdcyh63K0NCg7uUD4/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": 469449467,
+          "mode": "list",
+          "cachedResultName": "Images",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1_xkgKh4rBHfOfrTH3lolAokElHmdcyh63K0NCg7uUD4/edit#gid=469449467"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheetsTool",
+      "typeVersion": 4.7,
+      "position": [
+        960,
+        832
+      ],
+      "id": "4daaee24-fcb9-4608-9484-d2db21dd9474",
+      "name": "Check if image URL is already used1",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "eoMqcHVYVy8MoSYF",
+          "name": "Google Sheets account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "operation": "append",
+        "documentId": {
+          "__rl": true,
+          "value": "1_xkgKh4rBHfOfrTH3lolAokElHmdcyh63K0NCg7uUD4",
+          "mode": "list",
+          "cachedResultName": "N8N Qoute & Image List",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1_xkgKh4rBHfOfrTH3lolAokElHmdcyh63K0NCg7uUD4/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": 469449467,
+          "mode": "list",
+          "cachedResultName": "Images",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1_xkgKh4rBHfOfrTH3lolAokElHmdcyh63K0NCg7uUD4/edit#gid=469449467"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "Image URL": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('Image_URL', ``, 'string') }}"
+          },
+          "matchingColumns": [
+            "Image URL"
+          ],
+          "schema": [
+            {
+              "id": "Image URL",
+              "displayName": "Image URL",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheetsTool",
+      "typeVersion": 4.7,
+      "position": [
+        1104,
+        832
+      ],
+      "id": "66f0c98b-9e89-4d61-bf05-601f6d4ccc5f",
+      "name": "Save Image URL1",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "eoMqcHVYVy8MoSYF",
+          "name": "Google Sheets account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://stablehorde.net/api/v2/generate/async",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "apikey",
+              "value": "FmaZFaO043-KmIZTh_fJww"
+            },
+            {
+              "name": "Content-Type",
+              "value": "application/json"
+            }
+          ]
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={\n\"prompt\": \"{{ $json.weather[0].description }} in {{ $json.name }} city, highly detailed, 4k\",\n\"params\": {\n\"width\": 512,\n\"height\": 512,\n\"steps\": 25,\n\"n\": 1\n}\n} ",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.3,
+      "position": [
+        832,
+        592
+      ],
+      "id": "e093d852-e9ea-4c4a-846f-4ee7fec3c977",
+      "name": "Send a request to Horde",
+      "retryOnFail": true,
+      "waitBetweenTries": 3000
+    },
+    {
+      "parameters": {
+        "url": "=https://stablehorde.net/api/v2/generate/status/{{ $('Send a request to Horde').item.json.id }}",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.httpRequestTool",
+      "typeVersion": 4.3,
+      "position": [
+        1264,
+        832
+      ],
+      "id": "17697fcd-7c0e-451d-9588-c0b2e44efbd6",
+      "name": "Poll the Result from the Horde"
+    }
+  ],
+  "pinData": {},
+  "settings": {
+    "executionOrder": "v1",
+    "availableInMCP": false
+  },
+  "shared": [
+    {
+      "updatedAt": "2026-02-03T10:58:35.348Z",
+      "createdAt": "2026-02-03T10:58:35.348Z",
+      "role": "workflow:owner",
+      "workflowId": "FNX0P7rLemxtsf7E",
+      "projectId": "xjoV5aejNHZgjiXo"
+    }
+  ],
+  "staticData": null,
+  "tags": [],
+  "triggerCount": 0,
+  "updatedAt": "2026-02-03T11:00:14.000Z",
+  "versionId": "ea198a07-daac-46dd-869c-6e363e1f7926"
+}
