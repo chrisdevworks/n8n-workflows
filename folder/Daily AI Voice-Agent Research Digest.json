@@ -1,0 +1,355 @@
+{
+  "active": false,
+  "activeVersion": null,
+  "activeVersionId": null,
+  "connections": {
+    "Every Morning at 7 AM": {
+      "main": [
+        [
+          {
+            "node": "Build Research Prompt",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Build Research Prompt": {
+      "main": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Got a Digest?": {
+      "main": [
+        [
+          {
+            "node": "Send Daily Digest",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Notify Digest Failed",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "On Workflow Error": {
+      "main": [
+        [
+          {
+            "node": "Send Catastrophic Failure Email",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "AI Agent": {
+      "main": [
+        [
+          {
+            "node": "Got a Digest?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "SerpAPI": {
+      "ai_tool": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "OpenRouter Chat Model": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "createdAt": "2026-05-28T15:31:50.825Z",
+  "id": "fJ2lyb1cf7NSTtB0",
+  "isArchived": false,
+  "meta": {
+    "templateCredsSetupCompleted": true
+  },
+  "name": "Daily AI Voice-Agent Research Digest",
+  "nodes": [
+    {
+      "parameters": {
+        "rule": {
+          "interval": [
+            {
+              "triggerAtHour": 7
+            }
+          ]
+        }
+      },
+      "id": "a1111111-1111-1111-1111-111111111111",
+      "name": "Every Morning at 7 AM",
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "typeVersion": 1.3,
+      "position": [
+        0,
+        0
+      ],
+      "disabled": true
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "p1",
+              "name": "prompt",
+              "type": "string",
+              "value": "=You are an expert tech journalist and research analyst for a leading Conversational AI automation agency. \n\nToday is {{ $json['Readable date'] }}. Your goal is to curate a highly professional, scannable, and premium B2B daily briefing email for our agency partners.\n\n### 🔍 SEARCH STRATEGY & QUALITY CONTROLS\n- Execute multiple precise, targeted queries to capture breaking news from the LAST 24 HOURS only.\n- Strict Filter: Include ONLY verified product launches, major feature releases, funding announcements, or official case studies.\n- Exclude: Speculation, opinion pieces, generic listicles, or marketing fluff. Include a primary source URL for every story.\n\n### 📧 EMAIL TEMPLATE & HTML SPECIFICATIONS\nOutput ONLY the raw HTML content meant for the inside of an email body wrapper. Do not include markdown blocks, ```html tags, <html>, <head>, or <body> tags.\n\nFollow these strict styling rules for professional email clients:\n- Use standard, universally supported HTML tags (<h2>, <p>, <ul>, <li>, <strong>, <a>).\n- All inline links must use `target=\"_blank\"` and have clean, readable anchor text.\n- Do not use custom CSS classes or complex divs.\n\n### 📝 CONTENT SECTIONS (IN PRIORITY ORDER)\n\n<h2>🎙️ Voice AI & Conversational AI</h2>\n<ul>\n  <li><strong>[Company/Project]: [Core Action/Update]</strong> — [1-sentence clear summary of what happened]. [1-sentence high-utility insight explaining the direct impact, capabilities, or technical advantage this brings to a voice automation agency]. <a href=\"[URL]\" target=\"_blank\">[Source Name]</a></li>\n</ul>\n*(Focus on new models, API releases, or benchmarks from OpenAI Realtime, ElevenLabs, Cartesia, Deepgram, Anthropic, Google Gemini Live, etc.)*\n\n<h2>⚙️ Voice Agent Platforms & Tooling</h2>\n*(Focus on updates, feature drops, pricing changes, or integrations from Vapi, Retell AI, Bland, Synthflow, LiveKit, Pipecat, etc.)*\n[Use the same standard <ul><li> formatting as above]\n\n<h2>💰 Funding, M&A & Market Moves</h2>\n*(Focus on funding rounds, acquisitions, or enterprise executive hires in the voice AI space)*\n[Use the same standard <ul><li> formatting as above]\n\n<h2>🧠 Agency Signal & Playbooks</h2>\n*(Focus on real-world case studies, ROI benchmarks, positioning shifts, or notable enterprise wins from competitor agencies)*\n[Use the same standard <ul><li> formatting as above]\n\n<h2>📰 Broader AI Automation (Top 1-2 Only)</h2>\n*(Strictly limit to the 1 or 2 biggest macro AI headlines that dictate the direction of automation businesses)*\n[Use the same standard <ul><li> formatting as above]\n\n### 🚫 EMPTY SECTION FALLBACK\nIf absolutely no verified news fits a section from the last 24 hours, use exactly this placeholder:\n<p style=\"color: #666666; font-style: italic;\">Nothing notable in the last 24h.</p>\n\n### 📐 LENGTH & FOOTER\n- Keep the entire email concise, dense with facts, and under 500 words.\n- End the email exactly with this footer block:\n<hr style=\"border: 0; border-top: 1px solid #eeeeee; margin: 20px 0;\" />\n<p style=\"color: #888888; font-size: 11px;\">Generated {{ $today.toFormat('yyyy-LL-dd HH:mm') }} • Internal Agency Intelligence</p>\n"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "a2222222-2222-2222-2222-222222222222",
+      "name": "Build Research Prompt",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        224,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "loose",
+            "version": 3
+          },
+          "conditions": [
+            {
+              "id": "c1",
+              "leftValue": "={{ $json.output }}",
+              "rightValue": "",
+              "operator": {
+                "type": "string",
+                "operation": "notEmpty",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "looseTypeValidation": true,
+        "options": {}
+      },
+      "id": "a4444444-4444-4444-4444-444444444444",
+      "name": "Got a Digest?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.3,
+      "position": [
+        800,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "sendTo": "ccosingan@gmail.com",
+        "subject": "=AI + Voice Agent Daily Digest — {{ $today.toFormat('yyyy-LL-dd') }}",
+        "message": "={{ $('AI Agent').item.json.output }}",
+        "options": {}
+      },
+      "id": "a6666666-6666-6666-6666-666666666666",
+      "name": "Send Daily Digest",
+      "type": "n8n-nodes-base.gmail",
+      "typeVersion": 2.2,
+      "position": [
+        1024,
+        -96
+      ],
+      "webhookId": "1e0ec26b-ca13-4445-b770-c8dfe4cedd85",
+      "credentials": {
+        "gmailOAuth2": {
+          "id": "UbbRrBrtGzBA5eTY",
+          "name": "Gmail account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "sendTo": "ccosingan@gmail.com",
+        "subject": "=⚠️ AI Digest workflow failed — {{ $today.toFormat('yyyy-LL-dd') }}",
+        "emailType": "text",
+        "message": "=The morning AI digest did not run. Check the n8n execution log for workflow \"Daily AI Voice-Agent Research Digest\".\n\nResponse from Anthropic API:\n{{ JSON.stringify($json) }}",
+        "options": {}
+      },
+      "id": "a7777777-7777-7777-7777-777777777777",
+      "name": "Notify Digest Failed",
+      "type": "n8n-nodes-base.gmail",
+      "typeVersion": 2.2,
+      "position": [
+        1024,
+        96
+      ],
+      "webhookId": "b2741558-0f9d-4891-bd95-8e5bfdabc5bc",
+      "credentials": {
+        "gmailOAuth2": {
+          "id": "UbbRrBrtGzBA5eTY",
+          "name": "Gmail account"
+        }
+      }
+    },
+    {
+      "parameters": {},
+      "id": "a8888888-8888-8888-8888-888888888888",
+      "name": "On Workflow Error",
+      "type": "n8n-nodes-base.errorTrigger",
+      "typeVersion": 1,
+      "position": [
+        0,
+        336
+      ],
+      "disabled": true
+    },
+    {
+      "parameters": {
+        "sendTo": "ccosingan@gmail.com",
+        "subject": "=🚨 n8n workflow crash: {{ $json.workflow.name }}",
+        "emailType": "text",
+        "message": "=Workflow {{ $json.workflow.name }} ({{ $json.workflow.id }}) crashed at {{ $json.execution.lastNodeExecuted }}.\n\nError: {{ $json.execution.error.message }}\n\nExecution URL: {{ $json.execution.url }}",
+        "options": {}
+      },
+      "id": "a9999999-9999-9999-9999-999999999999",
+      "name": "Send Catastrophic Failure Email",
+      "type": "n8n-nodes-base.gmail",
+      "typeVersion": 2.2,
+      "position": [
+        224,
+        336
+      ],
+      "webhookId": "86a9384c-46a9-456c-b78b-ae9522277835",
+      "credentials": {
+        "gmailOAuth2": {
+          "id": "UbbRrBrtGzBA5eTY",
+          "name": "Gmail account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "content": "## Daily AI Voice-Agent Research Digest\n\nRuns daily at 7 AM (instance timezone). Claude Sonnet 4.6 + native `web_search` tool researches the past 24h of voice-AI news, then emails you a formatted HTML digest.\n\nModifications: Serp → Claude `web_search`; OpenAI → Claude Sonnet 4.6; prompt rewritten for voice-agent niche; added failure-notification + Error Trigger paths.",
+        "height": 220,
+        "width": 460
+      },
+      "id": "aaaaaaa1-0000-0000-0000-000000000001",
+      "name": "Sticky Note — Attribution",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        -288,
+        -256
+      ]
+    },
+    {
+      "parameters": {
+        "promptType": "define",
+        "text": "={{ $json.prompt }}",
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.agent",
+      "typeVersion": 3.1,
+      "position": [
+        448,
+        0
+      ],
+      "id": "7deb106b-318b-49fd-8fbd-424a7dcade3a",
+      "name": "AI Agent"
+    },
+    {
+      "parameters": {
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.toolSerpApi",
+      "typeVersion": 1,
+      "position": [
+        592,
+        224
+      ],
+      "id": "c65e5992-4207-483a-90f2-c6b7e13372f6",
+      "name": "SerpAPI",
+      "credentials": {
+        "serpApi": {
+          "id": "LoTFDQTKhy7eyuU8",
+          "name": "SerpAPI account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "model": "openrouter/free",
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.lmChatOpenRouter",
+      "typeVersion": 1,
+      "position": [
+        464,
+        224
+      ],
+      "id": "b3ac2814-acb0-4bfd-92d0-0b546e54fa4e",
+      "name": "OpenRouter Chat Model",
+      "credentials": {
+        "openRouterApi": {
+          "id": "7S9cKMewYvD9pDt8",
+          "name": "OpenRouter account"
+        }
+      }
+    }
+  ],
+  "pinData": {},
+  "settings": {
+    "executionOrder": "v1",
+    "saveDataErrorExecution": "all",
+    "saveDataSuccessExecution": "all",
+    "saveManualExecutions": true,
+    "saveExecutionProgress": true,
+    "executionTimeout": 600,
+    "callerPolicy": "workflowsFromSameOwner",
+    "availableInMCP": false
+  },
+  "shared": [
+    {
+      "updatedAt": "2026-05-28T15:31:50.840Z",
+      "createdAt": "2026-05-28T15:31:50.840Z",
+      "role": "workflow:owner",
+      "workflowId": "fJ2lyb1cf7NSTtB0",
+      "projectId": "xjoV5aejNHZgjiXo"
+    }
+  ],
+  "staticData": null,
+  "tags": [],
+  "triggerCount": 0,
+  "updatedAt": "2026-05-28T17:09:13.688Z",
+  "versionId": "90afb419-0c00-4381-a274-d4677f56e033"
+}
