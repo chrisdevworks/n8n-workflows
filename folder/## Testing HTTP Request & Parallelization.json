@@ -1,0 +1,412 @@
+{
+  "active": false,
+  "activeVersion": null,
+  "activeVersionId": null,
+  "connections": {
+    "When clicking ‘Execute workflow’": {
+      "main": [
+        [
+          {
+            "node": "If",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "If1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "If": {
+      "main": [
+        [
+          {
+            "node": "HTTP Request1",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "HTTP Request",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Search records",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "If1": {
+      "main": [
+        [
+          {
+            "node": "Call GET",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Call POST",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Search AIRTABLE",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "GET JOB SEARCH",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "createdAt": "2026-01-23T09:12:48.537Z",
+  "id": "sP0UgCRdB_YQ2D7SDm387",
+  "isArchived": false,
+  "meta": {
+    "templateCredsSetupCompleted": true
+  },
+  "name": "## Testing HTTP Request & Parallelization",
+  "nodes": [
+    {
+      "parameters": {},
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        -448,
+        304
+      ],
+      "id": "cff4075b-79ed-4d3c-9a68-ff5a092ef0f4",
+      "name": "When clicking ‘Execute workflow’"
+    },
+    {
+      "parameters": {
+        "content": "## Testing HTTP Request & Parallelization \n**With Instagram API from Rapid API.**\n \n### [GET Link Here](https://rapidapi.com/letscrape-6bRBa3QguO5/api/jsearch/playground/endpoint_f2b4c6e5-2763-450a-a8b2-1e80961e880d)\n### [POST Link Here](https://rapidapi.com/3205/api/instagram120/playground/apiendpoint_22c1689d-8119-4962-9ff6-c47775b964b4)",
+        "height": 176,
+        "width": 512
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        -928,
+        0
+      ],
+      "typeVersion": 1,
+      "id": "5b888fe5-6200-426d-a0e9-64754a04ba15",
+      "name": "Sticky Note"
+    },
+    {
+      "parameters": {
+        "workflowId": {
+          "__rl": true,
+          "value": "GrVPBzTrGQnxAZEC",
+          "mode": "list",
+          "cachedResultUrl": "/workflow/GrVPBzTrGQnxAZEC",
+          "cachedResultName": "GET"
+        },
+        "workflowInputs": {
+          "mappingMode": "defineBelow",
+          "value": {},
+          "matchingColumns": [],
+          "schema": [],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": true
+        },
+        "mode": "each",
+        "options": {
+          "waitForSubWorkflow": false
+        }
+      },
+      "type": "n8n-nodes-base.executeWorkflow",
+      "typeVersion": 1.2,
+      "position": [
+        0,
+        -272
+      ],
+      "name": "Call GET",
+      "id": "35eaa780-1ebe-460a-aecb-0290f8d45535"
+    },
+    {
+      "parameters": {
+        "workflowId": {
+          "__rl": true,
+          "value": "xIhyQji5IDmPMI9H",
+          "mode": "list",
+          "cachedResultUrl": "/workflow/xIhyQji5IDmPMI9H",
+          "cachedResultName": "POST"
+        },
+        "workflowInputs": {
+          "mappingMode": "defineBelow",
+          "value": {},
+          "matchingColumns": [],
+          "schema": [],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": true
+        },
+        "mode": "each",
+        "options": {
+          "waitForSubWorkflow": false
+        }
+      },
+      "type": "n8n-nodes-base.executeWorkflow",
+      "typeVersion": 1.2,
+      "position": [
+        0,
+        -80
+      ],
+      "name": "Call POST",
+      "id": "f569a336-7408-4765-ac06-eb07c3080377"
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 3
+          },
+          "conditions": [
+            {
+              "id": "1dddd310-abd3-424e-8a7c-b542e3aa5909",
+              "leftValue": "={{ $execution.mode }}",
+              "rightValue": "",
+              "operator": {
+                "type": "string",
+                "operation": "exists",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.3,
+      "position": [
+        -224,
+        688
+      ],
+      "id": "142794a1-727e-4531-a4a2-3ba24b0488e9",
+      "name": "If"
+    },
+    {
+      "parameters": {
+        "url": "https://jsearch.p.rapidapi.com/search?query=developer%20jobs%20in%20chicago&page=1&num_pages=1&country=us&date_posted=all",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "x-rapidapi-host",
+              "value": "jsearch.p.rapidapi.com"
+            },
+            {
+              "name": "x-rapidapi-key",
+              "value": "***SANITIZED***"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.3,
+      "position": [
+        0,
+        496
+      ],
+      "id": "4b762878-5f2e-4f69-9117-6084e58b01a5",
+      "name": "HTTP Request1",
+      "alwaysOutputData": false
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://instagram120.p.rapidapi.com/api/instagram/posts",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Content-Type",
+              "value": "application/json"
+            },
+            {
+              "name": "x-rapidapi-host",
+              "value": "instagram120.p.rapidapi.com"
+            },
+            {
+              "name": "x-rapidapi-key",
+              "value": "***SANITIZED***"
+            }
+          ]
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "{\"username\":\"keke\",\"maxId\":\"\"}",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.3,
+      "position": [
+        0,
+        688
+      ],
+      "id": "5d9104fc-c7be-4f63-a4ed-63c33189b7a9",
+      "name": "HTTP Request"
+    },
+    {
+      "parameters": {
+        "operation": "search",
+        "base": {
+          "__rl": true,
+          "value": "appp0UJ4rnUybcQ1Q",
+          "mode": "list",
+          "cachedResultName": "AI Project Tracker",
+          "cachedResultUrl": "https://airtable.com/appp0UJ4rnUybcQ1Q"
+        },
+        "table": {
+          "__rl": true,
+          "value": "tblr1sMjlnIPdI7Xe",
+          "mode": "list",
+          "cachedResultName": "Projects",
+          "cachedResultUrl": "https://airtable.com/appp0UJ4rnUybcQ1Q/tblr1sMjlnIPdI7Xe"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.airtable",
+      "typeVersion": 2.1,
+      "position": [
+        0,
+        880
+      ],
+      "id": "e21a9b3a-3aba-46e2-a4d9-30dc34eee0c2",
+      "name": "Search records",
+      "credentials": {
+        "airtableTokenApi": {
+          "id": "7vTtoe6ah8yXrMeg",
+          "name": "Airtable Personal Access Token account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 3
+          },
+          "conditions": [
+            {
+              "id": "bc77302b-7bfb-4b40-bb0c-b910419abc71",
+              "leftValue": "={{ $execution.mode }}",
+              "rightValue": "",
+              "operator": {
+                "type": "string",
+                "operation": "exists",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.3,
+      "position": [
+        -224,
+        16
+      ],
+      "id": "b7fb3677-a3dc-4e51-bcd2-e0b9bc11603f",
+      "name": "If1"
+    },
+    {
+      "parameters": {
+        "workflowId": {
+          "__rl": true,
+          "value": "kLX5Qxq3aZLUxUjt",
+          "mode": "list",
+          "cachedResultUrl": "/workflow/kLX5Qxq3aZLUxUjt",
+          "cachedResultName": "SEARCH AIRTABLE"
+        },
+        "workflowInputs": {
+          "mappingMode": "defineBelow",
+          "value": {},
+          "matchingColumns": [],
+          "schema": [],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": true
+        },
+        "mode": "each",
+        "options": {
+          "waitForSubWorkflow": false
+        }
+      },
+      "type": "n8n-nodes-base.executeWorkflow",
+      "typeVersion": 1.2,
+      "position": [
+        0,
+        304
+      ],
+      "name": "Search AIRTABLE",
+      "id": "6fc28350-e2ec-4d03-be24-a721a1cf462e"
+    },
+    {
+      "parameters": {
+        "workflowId": {
+          "__rl": true,
+          "value": "whPeDJmILWdmmKIz",
+          "mode": "list",
+          "cachedResultUrl": "/workflow/whPeDJmILWdmmKIz",
+          "cachedResultName": "GET JOB SEARCH"
+        },
+        "workflowInputs": {
+          "mappingMode": "defineBelow",
+          "value": {},
+          "matchingColumns": [],
+          "schema": [],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": true
+        },
+        "options": {
+          "waitForSubWorkflow": false
+        }
+      },
+      "type": "n8n-nodes-base.executeWorkflow",
+      "typeVersion": 1.2,
+      "position": [
+        0,
+        112
+      ],
+      "name": "GET JOB SEARCH",
+      "id": "eb696b5b-7c31-4d7d-abcf-50b78ea10cfc"
+    }
+  ],
+  "pinData": {},
+  "settings": {
+    "executionOrder": "v1",
+    "availableInMCP": false
+  },
+  "shared": [
+    {
+      "updatedAt": "2026-01-23T09:12:48.540Z",
+      "createdAt": "2026-01-23T09:12:48.540Z",
+      "role": "workflow:owner",
+      "workflowId": "sP0UgCRdB_YQ2D7SDm387",
+      "projectId": "xjoV5aejNHZgjiXo"
+    }
+  ],
+  "staticData": null,
+  "tags": [],
+  "triggerCount": 0,
+  "updatedAt": "2026-01-23T11:41:28.087Z",
+  "versionId": "0727ccd0-f0f6-42ad-8b10-419b770c316f"
+}
