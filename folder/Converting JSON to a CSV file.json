@@ -1,0 +1,94 @@
+{
+  "active": false,
+  "activeVersion": null,
+  "activeVersionId": null,
+  "connections": {
+    "When clicking ‘Execute workflow’": {
+      "main": [
+        [
+          {
+            "node": "HTTP Request",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "HTTP Request": {
+      "main": [
+        [
+          {
+            "node": "Convert to File",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "createdAt": "2026-12-10T13:02:40.642Z",
+  "id": "tRKjcvDTgQXL-muL8cvSr",
+  "isArchived": false,
+  "meta": null,
+  "name": "Converting JSON to a CSV file",
+  "nodes": [
+    {
+      "parameters": {},
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        0,
+        0
+      ],
+      "id": "5c2e4246-30f2-4cb7-ac31-89a84156f5e3",
+      "name": "When clicking ‘Execute workflow’"
+    },
+    {
+      "parameters": {
+        "url": "https://learn.app.n8n.cloud/webhook/countries",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.4,
+      "position": [
+        208,
+        0
+      ],
+      "id": "d7e03237-ef91-4ba0-9f48-ea3fd2a00835",
+      "name": "HTTP Request"
+    },
+    {
+      "parameters": {
+        "options": {}
+      },
+      "type": "n8n-nodes-base.convertToFile",
+      "typeVersion": 1.1,
+      "position": [
+        416,
+        0
+      ],
+      "id": "84fe8c64-7dac-4742-9861-2f91b3b359ae",
+      "name": "Convert to File"
+    }
+  ],
+  "pinData": {},
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate",
+    "availableInMCP": false
+  },
+  "shared": [
+    {
+      "updatedAt": "2026-12-10T13:02:40.645Z",
+      "createdAt": "2026-12-10T13:02:40.645Z",
+      "role": "workflow:owner",
+      "workflowId": "tRKjcvDTgQXL-muL8cvSr",
+      "projectId": "xjoV5aejNHZgjiXo"
+    }
+  ],
+  "staticData": null,
+  "tags": [],
+  "triggerCount": 0,
+  "updatedAt": "2026-12-10T13:03:18.941Z",
+  "versionId": "b827a409-3284-4b32-b49e-c4bdff8c7f3b"
+}
