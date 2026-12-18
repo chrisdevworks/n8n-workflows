@@ -1,0 +1,459 @@
+{
+  "active": false,
+  "activeVersion": null,
+  "activeVersionId": null,
+  "connections": {
+    "Schedule Trigger": {
+      "main": [
+        [
+          {
+            "node": "Get Outreach Contacts",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Get Outreach Contacts": {
+      "main": [
+        [
+          {
+            "node": "Limit",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Limit": {
+      "main": [
+        [
+          {
+            "node": "Loop Over Items",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Loop Over Items": {
+      "main": [
+        [
+          {
+            "node": "If email exists",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "If email exists": {
+      "main": [
+        [
+          {
+            "node": "Wait before sending",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Failed Sending Email",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Wait before sending": {
+      "main": [
+        [
+          {
+            "node": "Send Initial Email",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Send Initial Email": {
+      "main": [
+        [
+          {
+            "node": "Record Emails",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Record Emails": {
+      "main": [
+        [
+          {
+            "node": "Send log report",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Send log report": {
+      "main": [
+        [
+          {
+            "node": "Wait between batches",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Wait between batches": {
+      "main": [
+        [
+          {
+            "node": "Loop Over Items",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Manual Test Trigger": {
+      "main": [
+        [
+          {
+            "node": "Get Outreach Contacts",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "createdAt": "2026-10-17T15:46:45.476Z",
+  "id": "4Lpb_oUTRMczbI58tpsxf",
+  "isArchived": false,
+  "meta": null,
+  "name": "Sales Outreach Email Sender",
+  "nodes": [
+    {
+      "parameters": {
+        "rule": {
+          "interval": [
+            {
+              "field": "minutes",
+              "minutesInterval": 1
+            }
+          ]
+        }
+      },
+      "id": "060583ff-6f1f-4d17-a322-5359c37ce969",
+      "name": "Schedule Trigger",
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "typeVersion": 1.2,
+      "position": [
+        0,
+        368
+      ],
+      "notes": "Runs every minute. Adjust polling frequency to suit your Airtable volume."
+    },
+    {
+      "parameters": {
+        "operation": "search",
+        "base": {
+          "__rl": true,
+          "value": "REPLACE_WITH_AIRTABLE_BASE_ID",
+          "mode": "id"
+        },
+        "table": {
+          "__rl": true,
+          "value": "REPLACE_WITH_CONTACTS_TABLE_ID",
+          "mode": "id"
+        },
+        "returnAll": false,
+        "options": {}
+      },
+      "id": "b0daf93e-b0da-433d-ae5a-db67898222ed",
+      "name": "Get Outreach Contacts",
+      "type": "n8n-nodes-base.airtable",
+      "typeVersion": 2.1,
+      "position": [
+        224,
+        368
+      ],
+      "notes": "Configure Airtable credentials, base, and table. Prefer filtering to records whose outreach status is Pending."
+    },
+    {
+      "parameters": {
+        "maxItems": 10
+      },
+      "id": "5598647d-7693-4d3c-93c4-2b2ad34083dd",
+      "name": "Limit",
+      "type": "n8n-nodes-base.limit",
+      "typeVersion": 1,
+      "position": [
+        448,
+        368
+      ]
+    },
+    {
+      "parameters": {
+        "options": {}
+      },
+      "id": "8e5cbd5b-2181-4e7f-8ca6-31fd68cc7d49",
+      "name": "Loop Over Items",
+      "type": "n8n-nodes-base.splitInBatches",
+      "typeVersion": 3,
+      "position": [
+        672,
+        368
+      ]
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": false,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "id": "0d2c1e0a-84e4-45bc-a846-fab97664963e",
+              "leftValue": "={{ $json.Email }}",
+              "rightValue": "",
+              "operator": {
+                "type": "string",
+                "operation": "notEmpty",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "id": "163bd0f4-82f9-4b02-830e-3c925ac18f04",
+      "name": "If email exists",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        912,
+        368
+      ]
+    },
+    {
+      "parameters": {
+        "amount": 2
+      },
+      "id": "6882c59e-c346-4e3a-ae8f-ff7bb48c62d9",
+      "name": "Wait before sending",
+      "type": "n8n-nodes-base.wait",
+      "typeVersion": 1.1,
+      "position": [
+        1120,
+        368
+      ],
+      "webhookId": "a9db32f4-53d5-4294-b1dd-3e81b2510533"
+    },
+    {
+      "parameters": {
+        "sendTo": "={{ $json.Email }}",
+        "subject": "={{ $json['Email Subject'] || 'A quick introduction' }}",
+        "message": "={{ $json['Email Body'] || ('Hi ' + ($json.Name || 'there') + ',\\n\\nI wanted to reach out and introduce myself. Would you be open to a brief conversation?\\n\\nBest regards') }}",
+        "options": {}
+      },
+      "id": "f7e0a780-1db0-488f-a9b6-01994fd285fc",
+      "name": "Send Initial Email",
+      "type": "n8n-nodes-base.gmail",
+      "typeVersion": 2.1,
+      "position": [
+        1344,
+        320
+      ],
+      "webhookId": "e01080c8-a21c-4709-aed5-57c99456e01e",
+      "notes": "Customize the subject and body fields for your campaign. Test with your own address first."
+    },
+    {
+      "parameters": {
+        "select": "channel",
+        "channelId": {
+          "__rl": true,
+          "value": "REPLACE_WITH_SLACK_CHANNEL_ID",
+          "mode": "id"
+        },
+        "text": "=Email outreach failed or contact email was missing for Airtable record {{ $json.id || '(unknown record)' }}. Please review the workflow execution.",
+        "otherOptions": {}
+      },
+      "id": "7114dd39-6d9d-453c-a5f8-59de475589c0",
+      "name": "Failed Sending Email",
+      "type": "n8n-nodes-base.slack",
+      "typeVersion": 2.2,
+      "position": [
+        1312,
+        592
+      ],
+      "webhookId": "43180a75-bca4-400b-951c-38bd569f6ad1",
+      "notes": "Connect Slack credentials and choose a channel. For true send-error handling, enable an error workflow or configure the Gmail node's On Error behavior."
+    },
+    {
+      "parameters": {
+        "operation": "append",
+        "documentId": {
+          "__rl": true,
+          "value": "REPLACE_WITH_GOOGLE_SHEET_ID",
+          "mode": "id"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "Sheet1",
+          "mode": "name"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "email": "={{ $('Loop Over Items').item.json.Email }}",
+            "name": "={{ $('Loop Over Items').item.json.Name || '' }}",
+            "submittedAt": "={{ $now.toISO() }}",
+            "status": "Sent"
+          },
+          "matchingColumns": [],
+          "schema": [
+            {
+              "id": "email",
+              "displayName": "email",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "name",
+              "displayName": "name",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "submittedAt",
+              "displayName": "submittedAt",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "status",
+              "displayName": "status",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "6cbf8be8-d02b-407c-ba04-ec3317ddc1ce",
+      "name": "Record Emails",
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        1584,
+        288
+      ],
+      "notes": "Create matching header columns in the Google Sheet: email, name, submittedAt, status."
+    },
+    {
+      "parameters": {
+        "select": "channel",
+        "channelId": {
+          "__rl": true,
+          "value": "REPLACE_WITH_SLACK_CHANNEL_ID",
+          "mode": "id"
+        },
+        "text": "=Sales outreach email sent to {{ $('Loop Over Items').item.json.Email }} at {{ $now.toISO() }}.",
+        "otherOptions": {}
+      },
+      "id": "d1d507a9-3a2a-4523-9d89-961d4a24801e",
+      "name": "Send log report",
+      "type": "n8n-nodes-base.slack",
+      "typeVersion": 2.2,
+      "position": [
+        1808,
+        288
+      ],
+      "webhookId": "e3f9aaa7-9df8-4ffc-986b-6fec721632cd",
+      "notes": "Configure Slack credentials and channel."
+    },
+    {
+      "parameters": {
+        "amount": 2
+      },
+      "id": "278854ec-8cc2-42d1-8c4e-2023ec9dfb2c",
+      "name": "Wait between batches",
+      "type": "n8n-nodes-base.wait",
+      "typeVersion": 1.1,
+      "position": [
+        2032,
+        288
+      ],
+      "webhookId": "4c0bb4b3-dc0b-4e16-a9e9-a408f03fc2b5"
+    },
+    {
+      "parameters": {},
+      "id": "6263205c-956b-49bf-9176-e5a50ea33a3c",
+      "name": "Manual Test Trigger",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        0,
+        592
+      ],
+      "notes": "Optional manual trigger for testing; connect it to Get Outreach Contacts if you want a manual test path."
+    },
+    {
+      "parameters": {
+        "content": "## Sales Outreach Email Sender\n1. Poll Airtable contacts every minute.\n2. Limit the number of contacts processed per run.\n3. Check that each contact has an email address.\n4. Send an outreach email through Gmail.\n5. Append a send log to Google Sheets and notify Slack.\n\nBefore enabling: configure credentials and resource IDs, confirm Airtable field names, and test using your own email address. Add an Airtable status update/deduplication field to prevent repeated sends.",
+        "height": 270,
+        "width": 1020
+      },
+      "id": "2a30326b-c376-470b-8997-b4ea5e47ff7b",
+      "name": "Workflow Notes",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        0,
+        0
+      ]
+    }
+  ],
+  "pinData": {},
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate",
+    "availableInMCP": false
+  },
+  "shared": [
+    {
+      "updatedAt": "2026-10-17T15:46:45.479Z",
+      "createdAt": "2026-10-17T15:46:45.479Z",
+      "role": "workflow:owner",
+      "workflowId": "4Lpb_oUTRMczbI58tpsxf",
+      "projectId": "xjoV5aejNHZgjiXo"
+    }
+  ],
+  "staticData": null,
+  "tags": [],
+  "triggerCount": 0,
+  "updatedAt": "2026-10-17T15:47:08.421Z",
+  "versionId": "c5911832-294e-41f1-8234-26c114556802"
+}
