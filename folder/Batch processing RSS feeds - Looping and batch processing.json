@@ -1,0 +1,144 @@
+{
+  "active": false,
+  "activeVersion": null,
+  "activeVersionId": null,
+  "connections": {
+    "When clicking ‘Execute workflow’": {
+      "main": [
+        [
+          {
+            "node": "Code in JavaScript",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Loop Over Items": {
+      "main": [
+        [],
+        [
+          {
+            "node": "ReadFeed",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Code in JavaScript": {
+      "main": [
+        [
+          {
+            "node": "Loop Over Items",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "ReadFeed": {
+      "main": [
+        [
+          {
+            "node": "Loop Over Items",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "createdAt": "2026-12-11T10:23:58.461Z",
+  "id": "xSNWTkL-cISjhg8k9yhew",
+  "isArchived": false,
+  "meta": null,
+  "name": "Batch processing RSS feeds - Looping and batch processing",
+  "nodes": [
+    {
+      "parameters": {},
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        0,
+        0
+      ],
+      "id": "496421bf-9e44-405e-b15b-cb080265116e",
+      "name": "When clicking ‘Execute workflow’"
+    },
+    {
+      "parameters": {
+        "jsCode": "return [\n  {\n    json: {\n      url: 'https://medium.com/feed/n8n-io'\n    }\n  },\n  {\n    json: {\n      url: 'https://dev.to/feed/n8n'\n    }\n  }\n];"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        224,
+        0
+      ],
+      "id": "afe616f0-c0f6-44cd-b357-ebcd0531a8c4",
+      "name": "Code in JavaScript"
+    },
+    {
+      "parameters": {
+        "options": {}
+      },
+      "type": "n8n-nodes-base.splitInBatches",
+      "typeVersion": 3,
+      "position": [
+        448,
+        0
+      ],
+      "id": "77a0acc4-edc1-45f8-b7af-f6412bea0aa9",
+      "name": "Loop Over Items"
+    },
+    {
+      "parameters": {
+        "url": "={{ $json.url }}",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.rssFeedRead",
+      "typeVersion": 1.2,
+      "position": [
+        672,
+        16
+      ],
+      "id": "669138ce-c084-491b-b842-34f382465af5",
+      "name": "ReadFeed"
+    },
+    {
+      "parameters": {
+        "content": "### This exercise uses the RSS Read node, which is one of the nodes that executes once per URL rather than iterating automatically. That is why the Loop Over Items node is needed here: without it, only the first feed URL would be read.",
+        "width": 576
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        112,
+        -224
+      ],
+      "typeVersion": 1,
+      "id": "b450ecb6-f743-4ac8-ade9-810a73aac626",
+      "name": "Sticky Note"
+    }
+  ],
+  "pinData": {},
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate",
+    "availableInMCP": false
+  },
+  "shared": [
+    {
+      "updatedAt": "2026-12-11T10:23:58.464Z",
+      "createdAt": "2026-12-11T10:23:58.464Z",
+      "role": "workflow:owner",
+      "workflowId": "xSNWTkL-cISjhg8k9yhew",
+      "projectId": "xjoV5aejNHZgjiXo"
+    }
+  ],
+  "staticData": null,
+  "tags": [],
+  "triggerCount": 0,
+  "updatedAt": "2026-12-11T10:27:17.261Z",
+  "versionId": "37bd2ca3-bfd4-41c9-992c-1fe0c9452da8"
+}
