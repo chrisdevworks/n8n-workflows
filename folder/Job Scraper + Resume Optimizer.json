@@ -1,0 +1,63 @@
+{
+  "active": false,
+  "activeVersion": null,
+  "activeVersionId": null,
+  "connections": {},
+  "createdAt": "2026-03-09T07:22:52.175Z",
+  "id": "_fBBelhP-cr8regz0ljlG",
+  "isArchived": false,
+  "meta": {
+    "templateCredsSetupCompleted": true
+  },
+  "name": "Job Scraper + Resume Optimizer",
+  "nodes": [
+    {
+      "parameters": {
+        "trigger": [
+          "message"
+        ],
+        "channelId": {
+          "__rl": true,
+          "mode": "list",
+          "value": ""
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.slackTrigger",
+      "typeVersion": 1,
+      "position": [
+        0,
+        0
+      ],
+      "id": "8c10882a-277e-42de-8b7e-64ca95bc988a",
+      "name": "Slack Trigger",
+      "webhookId": "9602525f-b9d6-4377-a835-191af4c62037",
+      "credentials": {
+        "slackApi": {
+          "id": "1hEHN5Z5QcUeoA8K",
+          "name": "n8n Integration"
+        }
+      }
+    }
+  ],
+  "pinData": {},
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate",
+    "availableInMCP": false
+  },
+  "shared": [
+    {
+      "updatedAt": "2026-03-09T07:22:52.178Z",
+      "createdAt": "2026-03-09T07:22:52.178Z",
+      "role": "workflow:owner",
+      "workflowId": "_fBBelhP-cr8regz0ljlG",
+      "projectId": "xjoV5aejNHZgjiXo"
+    }
+  ],
+  "staticData": null,
+  "tags": [],
+  "triggerCount": 0,
+  "updatedAt": "2026-03-09T07:57:20.092Z",
+  "versionId": "e2c71021-01b9-4d34-a12b-1050f24b84a3"
+}
