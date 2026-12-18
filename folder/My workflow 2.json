@@ -1,0 +1,44 @@
+{
+  "active": false,
+  "activeVersion": null,
+  "activeVersionId": null,
+  "connections": {},
+  "createdAt": "2026-12-11T10:27:39.227Z",
+  "id": "X_qfLA7NwjCjsouJMft_T",
+  "isArchived": false,
+  "meta": null,
+  "name": "My workflow 2",
+  "nodes": [
+    {
+      "parameters": {},
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        0,
+        0
+      ],
+      "id": "5abec43e-6f8e-40cc-a2e1-4f92ffa646ef",
+      "name": "When clicking ‘Execute workflow’"
+    }
+  ],
+  "pinData": {},
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate",
+    "availableInMCP": false
+  },
+  "shared": [
+    {
+      "updatedAt": "2026-12-11T10:27:39.230Z",
+      "createdAt": "2026-12-11T10:27:39.230Z",
+      "role": "workflow:owner",
+      "workflowId": "X_qfLA7NwjCjsouJMft_T",
+      "projectId": "xjoV5aejNHZgjiXo"
+    }
+  ],
+  "staticData": null,
+  "tags": [],
+  "triggerCount": 0,
+  "updatedAt": "2026-12-11T10:27:39.227Z",
+  "versionId": "a272df30-e389-4cd7-b8e6-c54c71ab11d1"
+}
