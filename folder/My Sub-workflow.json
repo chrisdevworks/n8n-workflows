@@ -1,0 +1,329 @@
+{
+  "active": false,
+  "activeVersion": null,
+  "activeVersionId": null,
+  "connections": {
+    "Generate an image": {
+      "main": [
+        [
+          {
+            "node": "Generate Background Image",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Extract from File": {
+      "main": [
+        [
+          {
+            "node": "HTTP Request2",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Facebook Graph API1": {
+      "main": [
+        [
+          {
+            "node": "Save Image to imgbb.com",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Generate Background Image": {
+      "main": [
+        [
+          {
+            "node": "Generate Weather Icon",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Generate Weather Icon": {
+      "main": [
+        [
+          {
+            "node": "Generate Final Image",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Generate Final Image": {
+      "main": [
+        []
+      ]
+    },
+    "HTTP Request2": {
+      "main": [
+        [
+          {
+            "node": "Facebook Graph API1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "createdAt": "2026-02-01T21:10:59.694Z",
+  "id": "MaqPhYHz1Myu4GTO",
+  "isArchived": false,
+  "meta": null,
+  "name": "My Sub-workflow",
+  "nodes": [
+    {
+      "parameters": {
+        "operation": "binaryToPropery",
+        "binaryPropertyName": "data",
+        "destinationKey": "data",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.extractFromFile",
+      "typeVersion": 1.1,
+      "position": [
+        992,
+        -544
+      ],
+      "id": "7a3cb702-5b3d-4358-ba23-62697d98edc5",
+      "name": "Extract from File"
+    },
+    {
+      "parameters": {
+        "hostUrl": "graph.facebook.com",
+        "httpRequestMethod": "GET",
+        "graphApiVersion": "",
+        "node": "",
+        "edge": "",
+        "allowUnauthorizedCerts": false,
+        "options": {}
+      },
+      "type": "n8n-nodes-base.facebookGraphApi",
+      "typeVersion": 1,
+      "position": [
+        1440,
+        -544
+      ],
+      "id": "a0162c88-3e89-484c-a0d0-24dec4dbbea5",
+      "name": "Facebook Graph API1",
+      "credentials": {
+        "facebookGraphApi": {
+          "id": "Ov4dZUnI7ypg74W3",
+          "name": "Facebook Access Lifetime"
+        }
+      },
+      "issues": {},
+      "disabled": true
+    },
+    {
+      "parameters": {
+        "preBuiltAgentsCalloutHttpRequest": "",
+        "curlImport": "",
+        "method": "POST",
+        "url": "",
+        "authentication": "none",
+        "provideSslCertificates": false,
+        "sendQuery": false,
+        "sendHeaders": false,
+        "sendBody": false,
+        "options": {},
+        "infoMessage": ""
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.3,
+      "position": [
+        1216,
+        -544
+      ],
+      "id": "097f7cee-ed22-40c6-b567-e293bb0fc75b",
+      "name": "HTTP Request2",
+      "issues": {},
+      "disabled": true
+    },
+    {
+      "parameters": {
+        "preBuiltAgentsCalloutHttpRequest": "",
+        "curlImport": "",
+        "method": "POST",
+        "url": "",
+        "authentication": "none",
+        "provideSslCertificates": false,
+        "sendQuery": false,
+        "sendHeaders": false,
+        "sendBody": false,
+        "options": {},
+        "infoMessage": ""
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.3,
+      "position": [
+        1664,
+        -544
+      ],
+      "id": "e1bcc394-ba34-4462-87fa-b9c0b6874c4c",
+      "name": "Save Image to imgbb.com",
+      "issues": {},
+      "disabled": true
+    },
+    {
+      "parameters": {
+        "resource": "image",
+        "operation": "generate",
+        "modelId": {
+          "__rl": true,
+          "value": "models/gemini-2.5-flash-image",
+          "mode": "list",
+          "cachedResultName": "models/gemini-2.5-flash-image (Nano Banana)"
+        },
+        "prompt": "",
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.googleGemini",
+      "typeVersion": 1.1,
+      "position": [
+        992,
+        -768
+      ],
+      "id": "d991d5dc-52eb-4fd9-b018-69fded6c4a64",
+      "name": "Generate an image",
+      "credentials": {
+        "googlePalmApi": {
+          "id": "q2OL1kDs7kbTbaP4",
+          "name": "Google Gemini(PaLM) Api account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "preBuiltAgentsCalloutHttpRequest": "",
+        "curlImport": "",
+        "method": "POST",
+        "url": "",
+        "authentication": "none",
+        "provideSslCertificates": false,
+        "sendQuery": false,
+        "sendHeaders": false,
+        "sendBody": false,
+        "options": {},
+        "infoMessage": ""
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.3,
+      "position": [
+        1216,
+        -768
+      ],
+      "id": "184d0abf-1c1b-4821-9773-44d2c81e2819",
+      "name": "Generate Background Image",
+      "issues": {},
+      "disabled": true
+    },
+    {
+      "parameters": {
+        "preBuiltAgentsCalloutHttpRequest": "",
+        "curlImport": "",
+        "method": "POST",
+        "url": "",
+        "authentication": "none",
+        "provideSslCertificates": false,
+        "sendQuery": false,
+        "sendHeaders": false,
+        "sendBody": false,
+        "options": {},
+        "infoMessage": ""
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.3,
+      "position": [
+        1440,
+        -768
+      ],
+      "id": "f0743ca4-235d-4fa1-b2d9-6cb074aebe7b",
+      "name": "Generate Weather Icon",
+      "issues": {},
+      "disabled": true
+    },
+    {
+      "parameters": {
+        "preBuiltAgentsCalloutHttpRequest": "",
+        "curlImport": "",
+        "method": "POST",
+        "url": "",
+        "authentication": "none",
+        "provideSslCertificates": false,
+        "sendQuery": false,
+        "sendHeaders": false,
+        "sendBody": false,
+        "options": {},
+        "infoMessage": ""
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.3,
+      "position": [
+        1664,
+        -768
+      ],
+      "id": "27528003-9f09-4f49-b7e4-b47261c638c4",
+      "name": "Generate Final Image",
+      "issues": {},
+      "disabled": true
+    },
+    {
+      "parameters": {
+        "content": "## Paid Method with NanoBanana",
+        "height": 512,
+        "width": 1296,
+        "color": 1
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        728,
+        -896
+      ],
+      "id": "e5bfe106-68a9-43eb-bb26-e1358cbba8b8",
+      "name": "Sticky Note"
+    },
+    {
+      "id": "1a1f7fda-1379-47b2-9d65-a02317f19a4a",
+      "typeVersion": 1.1,
+      "name": "Start",
+      "type": "n8n-nodes-base.executeWorkflowTrigger",
+      "position": [
+        520,
+        -896
+      ],
+      "parameters": {
+        "inputSource": "passthrough"
+      }
+    }
+  ],
+  "pinData": null,
+  "settings": {
+    "executionOrder": "v1",
+    "availableInMCP": false
+  },
+  "shared": [
+    {
+      "updatedAt": "2026-02-01T21:10:59.697Z",
+      "createdAt": "2026-02-01T21:10:59.697Z",
+      "role": "workflow:owner",
+      "workflowId": "MaqPhYHz1Myu4GTO",
+      "projectId": "xjoV5aejNHZgjiXo"
+    }
+  ],
+  "staticData": null,
+  "tags": [],
+  "triggerCount": 0,
+  "updatedAt": "2026-02-01T21:10:59.694Z",
+  "versionId": "0d1e716f-d214-4399-a823-184bbaef398f"
+}
