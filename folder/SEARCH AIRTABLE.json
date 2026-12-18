@@ -1,0 +1,98 @@
+{
+  "active": false,
+  "activeVersion": null,
+  "activeVersionId": null,
+  "connections": {
+    "Start": {
+      "main": [
+        [
+          {
+            "node": "Search records",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "createdAt": "2026-01-23T10:18:13.585Z",
+  "id": "kLX5Qxq3aZLUxUjt",
+  "isArchived": false,
+  "meta": null,
+  "name": "SEARCH AIRTABLE",
+  "nodes": [
+    {
+      "type": "n8n-nodes-base.airtable",
+      "parameters": {
+        "authentication": "airtableTokenApi",
+        "resource": "record",
+        "operation": "search",
+        "base": {
+          "__rl": true,
+          "value": "appp0UJ4rnUybcQ1Q",
+          "mode": "list",
+          "cachedResultName": "AI Project Tracker",
+          "cachedResultUrl": "https://airtable.com/appp0UJ4rnUybcQ1Q"
+        },
+        "table": {
+          "__rl": true,
+          "value": "tblr1sMjlnIPdI7Xe",
+          "mode": "list",
+          "cachedResultName": "Projects",
+          "cachedResultUrl": "https://airtable.com/appp0UJ4rnUybcQ1Q/tblr1sMjlnIPdI7Xe"
+        },
+        "filterByFormula": "",
+        "returnAll": true,
+        "options": {},
+        "sort": {}
+      },
+      "typeVersion": 2.1,
+      "position": [
+        448,
+        160
+      ],
+      "id": "5a396ed0-cb9e-4bce-a1eb-0f98b43dde29",
+      "name": "Search records",
+      "disabled": false,
+      "issues": {},
+      "credentials": {
+        "airtableTokenApi": {
+          "id": "7vTtoe6ah8yXrMeg",
+          "name": "Airtable Personal Access Token account"
+        }
+      }
+    },
+    {
+      "id": "e8136421-44eb-42ce-bb1f-93ebfe6c3921",
+      "typeVersion": 1.1,
+      "name": "Start",
+      "type": "n8n-nodes-base.executeWorkflowTrigger",
+      "position": [
+        240,
+        160
+      ],
+      "parameters": {
+        "inputSource": "passthrough"
+      }
+    }
+  ],
+  "pinData": null,
+  "settings": {
+    "executionOrder": "v1",
+    "availableInMCP": false
+  },
+  "shared": [
+    {
+      "updatedAt": "2026-01-23T10:18:13.586Z",
+      "createdAt": "2026-01-23T10:18:13.586Z",
+      "role": "workflow:owner",
+      "workflowId": "kLX5Qxq3aZLUxUjt",
+      "projectId": "xjoV5aejNHZgjiXo"
+    }
+  ],
+  "staticData": null,
+  "tags": [],
+  "triggerCount": 0,
+  "updatedAt": "2026-01-23T10:18:13.585Z",
+  "versionId": "4c72c986-8ef2-4a69-87d1-ecda47facd05"
+}
