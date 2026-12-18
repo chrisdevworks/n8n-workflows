@@ -950,7 +950,7 @@
       "type": "n8n-nodes-base.set",
       "position": [
         1408,
-        408
+        416
       ],
       "typeVersion": 3.3
     },
@@ -1370,7 +1370,7 @@
       "type": "n8n-nodes-base.httpRequest",
       "position": [
         288,
-        168
+        176
       ],
       "typeVersion": 4.2
     },
@@ -1393,7 +1393,7 @@
       "type": "n8n-nodes-base.slack",
       "position": [
         -1280,
-        632
+        640
       ],
       "webhookId": "c02eb407-5547-4aa0-9ebf-46dab67b63b6",
       "typeVersion": 2.2,
@@ -1464,6 +1464,6 @@
   "staticData": null,
   "tags": [],
   "triggerCount": 1,
-  "updatedAt": "2026-12-18T10:24:32.162Z",
-  "versionId": "e2230101-58c9-4405-860b-76a657894aec"
+  "updatedAt": "2026-12-18T10:27:54.157Z",
+  "versionId": "0b4cc2b5-5357-4193-9ad0-fdfbc8bb7ea6"
 }
