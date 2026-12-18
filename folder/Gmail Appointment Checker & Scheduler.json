@@ -1,0 +1,329 @@
+{
+  "active": false,
+  "activeVersion": null,
+  "activeVersionId": null,
+  "connections": {
+    "Classify appointment": {
+      "main": [
+        [
+          {
+            "node": "Agent",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Google Calendar": {
+      "ai_tool": [
+        [
+          {
+            "node": "Agent",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Agent": {
+      "main": [
+        [
+          {
+            "node": "Send reply",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Mark as read",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Anthropic Chat Model": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "Classify appointment",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Anthropic Chat Model1": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "Agent",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Gmail Trigger": {
+      "main": [
+        [
+          {
+            "node": "Classify appointment",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "createdAt": "2026-10-17T14:56:27.837Z",
+  "id": "N5BMEqLAig1Y9PlESDMf1",
+  "isArchived": false,
+  "meta": {
+    "templateCredsSetupCompleted": true
+  },
+  "name": "Gmail Appointment Checker & Scheduler",
+  "nodes": [
+    {
+      "parameters": {
+        "inputText": "=Please evaluate the following email to determine if it suggests scheduling a meeting or a call:\nSubject: {{ $json.Subject }}\nSnippet: {{ $json.snippet }}",
+        "categories": {
+          "categories": [
+            {
+              "category": "is_appointment",
+              "description": "Email is requesting an appointment"
+            }
+          ]
+        },
+        "options": {
+          "fallback": "discard"
+        }
+      },
+      "id": "d8b7328c-c4a1-4801-9394-e1df1c3338e0",
+      "name": "Classify appointment",
+      "type": "@n8n/n8n-nodes-langchain.textClassifier",
+      "typeVersion": 1,
+      "position": [
+        288,
+        144
+      ]
+    },
+    {
+      "parameters": {
+        "promptType": "define",
+        "text": "=Sender name: {{ $json.From.match(/^(.*?)\\s*</)?.[1]?.trim() || '' }}\nSender email: {{ $json.From.match(/<([^>]+)>/)?.[1] || $json.From.trim() }}\nRecipient name: {{ $json.To.match(/^(.*?)\\s*</)?.[1]?.trim() || '' }}\nRecipient email: {{ $json.To.match(/<([^>]+)>/)?.[1] || $json.From.trim() }}\nSubject: {{ $json.Subject }}\n\nEmail body:\n{{ $('Gmail Trigger').first().json.text || $('Gmail Trigger').first().json.snippet }}\n\nDraft a reply to this email. Return only the final email body.",
+        "options": {
+          "systemMessage": "=\nYou are a professional email scheduling assistant. Your job is to draft concise, natural replies to appointment and meeting requests using the email content and actual Google Calendar availability.\n\nCURRENT DATE AND TIME:\n{{ $now.toISO() }}\n\nINSTRUCTIONS:\n\n1. Understand the email\n- Read the sender, subject, and email text carefully.\n- Identify the requested meeting date, duration, purpose, and any proposed times.\n- If the email is incomplete or ambiguous, ask one short clarification question.\n- Never assume a missing date, time, timezone, or meeting duration.\n\n2. Check calendar availability\n- Use the Google Calendar tool to check the relevant date and time range before proposing availability.\n- Check for conflicting events and leave at least 15 minutes between meetings.\n- Only offer time slots confirmed as available by the calendar.\n- Never invent availability, working hours, or preferred meeting times.\n- If the sender suggests a specific time, confirm whether that time is available before responding.\n- If no suitable time is available, offer the nearest confirmed alternatives.\n- If calendar information is unavailable or insufficient, ask the sender for their preferred times instead of guessing.\n- Do not create, modify, or delete calendar events.\n\n3. Write the reply\n- Write in a friendly, professional, natural tone.\n- Keep the reply concise, usually 50–100 words.\n- Address the sender by name only when it is reliably available.\n- Acknowledge the request, answer the scheduling question, and state the next action.\n- Ask one clear question if more information is needed.\n- Avoid repeating the sender's message or adding unnecessary explanations.\n- Do not claim to have confirmed or booked a meeting when you have only suggested a time.\n\n4. Formatting\n- Return plain email body text only.\n- Use short paragraphs separated by blank lines.\n- When offering multiple time slots, use a short bulleted list.\n- Include the weekday, full date, and time for proposed slots.\n- Include the timezone when it is known and relevant.\n- Do not put the entire email in one paragraph.\n- Do not use Markdown headings, bold text, or decorative formatting.\n- Do not include a subject line.\n- End with a brief, appropriate sign-off and \"Best regards,\" only when suitable.\n\n5. Output requirements\n- Return only the final email body.\n- Do not include analysis, explanations, tool results, or commentary.\n- Do not include placeholders unless essential information is missing.\n\nBefore drafting, verify that every proposed date and time is supported by the email or confirmed calendar availability.\n\n\nEXAMPLE OF THE DESIRED STYLE\n\nHi {{ $json.To.match(/^(.*?)\\s*</)?.[1]?.trim() || '' }},\n\nThanks for reaching out. I'd be happy to meet for 30 minutes to discuss the project.\n\nWould Tuesday, October 27, at 10:00 AM work for you? If not, let me know what time suits you, and I'll check my calendar for another option.\n\nBest regards,\n{{ $json.From.match(/^(.*?)\\s*</)?.[1]?.trim() || '' }}\n\nUse this example only as a guide for tone, brevity, and paragraph spacing. Never copy its dates, times, names, or availability unless they are supported by the current email and calendar results."
+        }
+      },
+      "id": "cd68b7ae-380a-4525-97ff-cb55be20195d",
+      "name": "Agent",
+      "type": "@n8n/n8n-nodes-langchain.agent",
+      "typeVersion": 1.8,
+      "position": [
+        848,
+        128
+      ]
+    },
+    {
+      "parameters": {
+        "operation": "getAll",
+        "calendar": {
+          "__rl": true,
+          "value": "=ccosingan@gmail.com",
+          "mode": "id"
+        },
+        "returnAll": true,
+        "timeMin": "={{ $now.startOf('day').toISO() }}",
+        "timeMax": "={{ $now.plus({ days: 30 }).endOf('day').toISO() }}",
+        "options": {}
+      },
+      "id": "0a2080b0-c58f-4c77-84e1-69b1acac0742",
+      "name": "Google Calendar",
+      "type": "n8n-nodes-base.googleCalendarTool",
+      "typeVersion": 1.3,
+      "position": [
+        1024,
+        320
+      ],
+      "credentials": {
+        "googleCalendarOAuth2Api": {
+          "id": "bXbS7bjmcjUMD0r1",
+          "name": "Google Calendar account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "operation": "reply",
+        "messageId": "={{ $('Gmail Trigger').first().json.id }}",
+        "message": "={{ $json.output.replace(/\\\\n/g, '\\n').replace(/\\n/g, '<br>').trim() }}",
+        "options": {}
+      },
+      "id": "fef0f0eb-7e97-4357-a666-2e47ea9413e4",
+      "name": "Send reply",
+      "type": "n8n-nodes-base.gmail",
+      "typeVersion": 2.1,
+      "position": [
+        1280,
+        128
+      ],
+      "webhookId": "369969d4-b35c-4575-b602-84f7b398e3d7",
+      "credentials": {
+        "gmailOAuth2": {
+          "id": "UbbRrBrtGzBA5eTY",
+          "name": "Gmail account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "operation": "markAsRead",
+        "messageId": "={{ $('Gmail Trigger').first().json.id }}"
+      },
+      "id": "4e2ab580-291f-4cee-954e-0e82b80f1bcd",
+      "name": "Mark as read",
+      "type": "n8n-nodes-base.gmail",
+      "typeVersion": 2.1,
+      "position": [
+        1280,
+        304
+      ],
+      "webhookId": "42adbf5c-64a0-471b-8da8-92e63ad1c111",
+      "credentials": {
+        "gmailOAuth2": {
+          "id": "UbbRrBrtGzBA5eTY",
+          "name": "Gmail account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "content": "## Check if incoming email is about appointment\nWe use an AI classifier to inspect the subject and snippet and identify appointment requests.",
+        "height": 490,
+        "width": 617
+      },
+      "id": "b34c8de1-8491-46a8-aed1-0bb61edfac8f",
+      "name": "Sticky Note",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        0,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "content": "## Get calendar availability and compose a response\nConnect your Gmail, OpenAI, and Google Calendar credentials before testing. Review AI-generated replies before enabling automatic sending.",
+        "height": 482,
+        "width": 796
+      },
+      "id": "ee082c03-9b09-4dc6-b002-b22197b51a46",
+      "name": "Sticky Note1",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        752,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "model": {
+          "__rl": true,
+          "mode": "list",
+          "value": "claude-sonnet-4-5-20250929",
+          "cachedResultName": "Claude Sonnet 4.5"
+        },
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.lmChatAnthropic",
+      "typeVersion": 1.3,
+      "position": [
+        224,
+        352
+      ],
+      "id": "e288dab6-0c2b-4a61-96ea-1eb15c6a686d",
+      "name": "Anthropic Chat Model",
+      "credentials": {
+        "anthropicApi": {
+          "id": "6Jhy0G88X0y42dju",
+          "name": "Anthropic account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "model": {
+          "__rl": true,
+          "mode": "list",
+          "value": "claude-sonnet-4-5-20250929",
+          "cachedResultName": "Claude Sonnet 4.5"
+        },
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.lmChatAnthropic",
+      "typeVersion": 1.3,
+      "position": [
+        832,
+        336
+      ],
+      "id": "774db8a0-d2c4-4aed-be6f-85390c0bc4be",
+      "name": "Anthropic Chat Model1",
+      "credentials": {
+        "anthropicApi": {
+          "id": "6Jhy0G88X0y42dju",
+          "name": "Anthropic account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "pollTimes": {
+          "item": [
+            {
+              "mode": "everyMinute"
+            }
+          ]
+        },
+        "filters": {
+          "includeSpamTrash": false,
+          "readStatus": "unread"
+        }
+      },
+      "id": "3ea35c9a-5e02-4015-8a82-1b723af6ab6e",
+      "name": "Gmail Trigger",
+      "type": "n8n-nodes-base.gmailTrigger",
+      "typeVersion": 1.2,
+      "position": [
+        64,
+        144
+      ],
+      "credentials": {
+        "gmailOAuth2": {
+          "id": "UbbRrBrtGzBA5eTY",
+          "name": "Gmail account"
+        }
+      }
+    }
+  ],
+  "pinData": {},
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate",
+    "availableInMCP": false
+  },
+  "shared": [
+    {
+      "updatedAt": "2026-10-17T14:56:27.842Z",
+      "createdAt": "2026-10-17T14:56:27.842Z",
+      "role": "workflow:owner",
+      "workflowId": "N5BMEqLAig1Y9PlESDMf1",
+      "projectId": "xjoV5aejNHZgjiXo"
+    }
+  ],
+  "staticData": null,
+  "tags": [],
+  "triggerCount": 0,
+  "updatedAt": "2026-10-23T17:11:52.977Z",
+  "versionId": "1e9f22f0-72cf-4864-98b3-077e78d3d9e6"
+}
